@@ -1,0 +1,18 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-08T07:10:02.170Z",
+        "reason": "Agent verified the approved Launcher uses full-width rows inside a shared frame. The wrapper is flush by design. In Chrome each row had 14px vertical and 16–44px horizontal padding at mobile and desktop widths."
+      }
+    ]
+  }
+}

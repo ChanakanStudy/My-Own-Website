@@ -1,0 +1,462 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-11-08T06:59:11.176Z",
+  "comp": ".impeccable/mocks/dark-launcher.png",
+  "warnings": [],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#0a1818",
+      "coverage": 0.9669
+    },
+    {
+      "hex": "#f7f7ec",
+      "coverage": 0.0162
+    },
+    {
+      "hex": "#c8e887",
+      "coverage": 0.0066
+    },
+    {
+      "hex": "#242434",
+      "coverage": 0.0059
+    },
+    {
+      "hex": "#3f4d4d",
+      "coverage": 0.0045
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.3647,
+      "strength": 0.4699
+    },
+    {
+      "y": 0.4118,
+      "strength": 0.6028
+    },
+    {
+      "y": 0.4706,
+      "strength": 0.3003
+    }
+  ],
+  "regions": [
+    {
+      "id": "header",
+      "kind": "chrome",
+      "note": "Quiet brand bar with hairline rule",
+      "grid": "A0:J0",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.1
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 102
+      },
+      "aspect": 15.0588,
+      "palette": [
+        {
+          "hex": "#081818",
+          "coverage": 0.9615
+        },
+        {
+          "hex": "#384448",
+          "coverage": 0.0295
+        },
+        {
+          "hex": "#f6f6f4",
+          "coverage": 0.006
+        },
+        {
+          "hex": "#ccec89",
+          "coverage": 0.003
+        }
+      ],
+      "detail": {
+        "energy": 10.2181
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "monogram",
+      "kind": "chrome",
+      "note": "Angular CS lettermark, geometric SVG",
+      "grid": "E2:F3",
+      "box": {
+        "x": 0.4,
+        "y": 0.2,
+        "w": 0.2,
+        "h": 0.2
+      },
+      "px": {
+        "x": 614,
+        "y": 205,
+        "w": 307,
+        "h": 205
+      },
+      "aspect": 1.4976,
+      "palette": [
+        {
+          "hex": "#0a1718",
+          "coverage": 0.7257
+        },
+        {
+          "hex": "#c9e988",
+          "coverage": 0.1578
+        },
+        {
+          "hex": "#f7f7eb",
+          "coverage": 0.1034
+        },
+        {
+          "hex": "#253425",
+          "coverage": 0.0091
+        },
+        {
+          "hex": "#9e9e9e",
+          "coverage": 0.004
+        }
+      ],
+      "detail": {
+        "energy": 22.064
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "note": "ChanakanStudy, a single bold line",
+      "grid": "C3:H4",
+      "coverBox": {
+        "x": 0.2,
+        "y": 0.3,
+        "w": 0.6,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.2624,
+        "y": 0.3408,
+        "w": 0.4766,
+        "h": 0.0996
+      },
+      "px": {
+        "x": 403,
+        "y": 349,
+        "w": 732,
+        "h": 102
+      },
+      "aspect": 7.1765,
+      "palette": [
+        {
+          "hex": "#0b1717",
+          "coverage": 0.6835
+        },
+        {
+          "hex": "#f7f6eb",
+          "coverage": 0.2914
+        },
+        {
+          "hex": "#4a4c4c",
+          "coverage": 0.0096
+        },
+        {
+          "hex": "#979795",
+          "coverage": 0.0092
+        },
+        {
+          "hex": "#c4c3be",
+          "coverage": 0.0063
+        }
+      ],
+      "detail": {
+        "energy": 73.7376
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 13,
+          "capHeightPx": 68.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6908,
+          "advTall": 0.7199,
+          "advX": 0.669,
+          "gap": 0.1018,
+          "xRatio": 0.7025,
+          "stemW": 0.2118,
+          "contrast": 1.1429,
+          "serif": 1.0029,
+          "densTall": 0.5743,
+          "densX": 0.6923,
+          "weight": 0.5743
+        },
+        "widthClass": "normal",
+        "weightClass": "bold",
+        "chosen": {
+          "family": "Almarai",
+          "weight": 700,
+          "fontSizePx": 96,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 13,
+            "capHeightPx": 68.8,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.6827,
+            "advTall": 0.6972,
+            "advX": 0.6754,
+            "gap": 0.1162,
+            "xRatio": 0.7377,
+            "stemW": 0.2032,
+            "contrast": 1.1437,
+            "serif": 1,
+            "densTall": 0.5634,
+            "densX": 0.6737,
+            "weight": 0.5634
+          },
+          "stamp": "ae48ee1769db"
+        }
+      }
+    },
+    {
+      "id": "caption",
+      "kind": "text",
+      "note": "Single line below the owner name",
+      "grid": "D4:G4",
+      "coverBox": {
+        "x": 0.3,
+        "y": 0.4,
+        "w": 0.4,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.4056,
+        "y": 0.4004,
+        "w": 0.2943,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 623,
+        "y": 410,
+        "w": 452,
+        "h": 24
+      },
+      "aspect": 18.8333,
+      "palette": [
+        {
+          "hex": "#0e1617",
+          "coverage": 0.5236
+        },
+        {
+          "hex": "#f7f7eb",
+          "coverage": 0.3997
+        },
+        {
+          "hex": "#373939",
+          "coverage": 0.0455
+        },
+        {
+          "hex": "#a5a5a5",
+          "coverage": 0.016
+        },
+        {
+          "hex": "#7d807d",
+          "coverage": 0.0152
+        }
+      ],
+      "detail": {
+        "energy": 63.5576
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 15,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.969,
+          "advTall": 0.969,
+          "advX": null,
+          "gap": 0.5346,
+          "xRatio": null,
+          "stemW": null,
+          "contrast": null,
+          "serif": null,
+          "densTall": 0.9755,
+          "densX": null,
+          "weight": 0.9755
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "portfolio",
+      "kind": "control",
+      "note": "First destination inside shared launcher frame",
+      "grid": "C5:H6",
+      "coverBox": {
+        "x": 0.2,
+        "y": 0.5,
+        "w": 0.6,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.3288,
+        "y": 0.5586,
+        "w": 0.1094,
+        "h": 0.0762
+      },
+      "px": {
+        "x": 505,
+        "y": 572,
+        "w": 168,
+        "h": 78
+      },
+      "aspect": 2.1538,
+      "palette": [
+        {
+          "hex": "#17191b",
+          "coverage": 0.7555
+        },
+        {
+          "hex": "#f5f4ed",
+          "coverage": 0.124
+        },
+        {
+          "hex": "#bac0c0",
+          "coverage": 0.0461
+        },
+        {
+          "hex": "#7e8485",
+          "coverage": 0.042
+        },
+        {
+          "hex": "#464c4f",
+          "coverage": 0.0324
+        }
+      ],
+      "detail": {
+        "energy": 35.0844
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "grader",
+      "kind": "control",
+      "note": "Second destination inside shared launcher frame",
+      "grid": "C7:H7",
+      "coverBox": {
+        "x": 0.2,
+        "y": 0.7,
+        "w": 0.6,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.3288,
+        "y": 0.7002,
+        "w": 0.0898,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 505,
+        "y": 717,
+        "w": 138,
+        "h": 60
+      },
+      "aspect": 2.3,
+      "palette": [
+        {
+          "hex": "#17191b",
+          "coverage": 0.8237
+        },
+        {
+          "hex": "#f5f4ee",
+          "coverage": 0.0898
+        },
+        {
+          "hex": "#4f5558",
+          "coverage": 0.0372
+        },
+        {
+          "hex": "#bfc2c2",
+          "coverage": 0.0329
+        },
+        {
+          "hex": "#787c7d",
+          "coverage": 0.0164
+        }
+      ],
+      "detail": {
+        "energy": 19.2937
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "footer",
+      "kind": "chrome",
+      "note": "Page end with a rule and centered name",
+      "grid": "A9:J9",
+      "box": {
+        "x": 0,
+        "y": 0.9,
+        "w": 1,
+        "h": 0.1
+      },
+      "px": {
+        "x": 0,
+        "y": 922,
+        "w": 1536,
+        "h": 102
+      },
+      "aspect": 15.0588,
+      "palette": [
+        {
+          "hex": "#081818",
+          "coverage": 0.9692
+        },
+        {
+          "hex": "#585d68",
+          "coverage": 0.0293
+        },
+        {
+          "hex": "#cecece",
+          "coverage": 0.0015
+        }
+      ],
+      "detail": {
+        "energy": 4.2975
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    }
+  ]
+}

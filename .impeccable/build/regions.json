@@ -1,0 +1,46 @@
+{
+  "regions": [
+    {
+      "id": "header",
+      "kind": "chrome",
+      "grid": "A0:J0",
+      "note": "Quiet brand bar with hairline rule"
+    },
+    {
+      "id": "monogram",
+      "kind": "chrome",
+      "grid": "E2:F3",
+      "note": "Angular CS lettermark, geometric SVG"
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "grid": "C3:H4",
+      "note": "ChanakanStudy, a single bold line"
+    },
+    {
+      "id": "caption",
+      "kind": "text",
+      "grid": "D4:G4",
+      "note": "Single line below the owner name"
+    },
+    {
+      "id": "portfolio",
+      "kind": "control",
+      "grid": "C5:H6",
+      "note": "First destination inside shared launcher frame"
+    },
+    {
+      "id": "grader",
+      "kind": "control",
+      "grid": "C7:H7",
+      "note": "Second destination inside shared launcher frame"
+    },
+    {
+      "id": "footer",
+      "kind": "chrome",
+      "grid": "A9:J9",
+      "note": "Page end with a rule and centered name"
+    }
+  ]
+}

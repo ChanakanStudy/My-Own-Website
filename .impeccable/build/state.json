@@ -1,0 +1,224 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-11-08T06:53:40.458Z",
+  "comp": ".impeccable/mocks/dark-launcher.png",
+  "direction": "30b61e82",
+  "breakpoint": "1536x1024",
+  "artifact": null,
+  "phase": "review",
+  "phases": {
+    "comps": {
+      "status": "closed",
+      "openedAt": "2026-11-08T06:53:40.458Z",
+      "closedAt": "2026-11-08T06:58:44.531Z",
+      "attempts": 3,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "3 comps, 1 approved",
+        "approved": ".impeccable/mocks/dark-launcher.png",
+        "at": "2026-11-08T06:58:44.530Z"
+      },
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-11-08T06:58:44.543Z",
+      "closedAt": "2026-11-08T06:59:28.571Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "7 regions, 0 plates, 2 text regions measured",
+        "at": "2026-11-08T06:59:28.571Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "closed",
+      "openedAt": "2026-11-08T06:59:28.571Z",
+      "closedAt": "2026-11-08T06:59:28.593Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-11-08T06:59:28.593Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "closed",
+      "openedAt": "2026-11-08T06:59:28.593Z",
+      "closedAt": "2026-11-08T07:05:30.051Z",
+      "attempts": 2,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "hero 97% (match)",
+        "score": 0.9658,
+        "verdict": "match",
+        "report": ".impeccable/review/diff/hero/report.json",
+        "sideBySide": "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/side-by-side.png",
+        "worst": [
+          "portfolio drift 68%",
+          "caption drift 72%",
+          "headline match 80%"
+        ],
+        "worstIds": [
+          "portfolio",
+          "caption",
+          "headline"
+        ],
+        "worstCrops": [
+          {
+            "id": "portfolio",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.6844,
+              "structure": 0.5549,
+              "color": 0.8161,
+              "colorIntersection": 0.6642,
+              "paletteMatch": 0.8978,
+              "detail": 0.7456,
+              "detailRaw": 0.7821,
+              "detailAdded": 0.0729,
+              "bands": 0.9636
+            },
+            "file": ".impeccable/review/diff/hero/regions/portfolio.png"
+          },
+          {
+            "id": "caption",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.718,
+              "structure": 0.628,
+              "color": 0.8284,
+              "colorIntersection": 0.6877,
+              "paletteMatch": 0.9041,
+              "detail": 0.8125,
+              "detailRaw": 0.8646,
+              "detailAdded": 0.1042,
+              "bands": 0.75
+            },
+            "file": ".impeccable/review/diff/hero/regions/caption.png"
+          },
+          {
+            "id": "headline",
+            "verdict": "match",
+            "score": {
+              "overall": 0.8021,
+              "structure": 0.7937,
+              "color": 0.8543,
+              "colorIntersection": 0.7336,
+              "paletteMatch": 0.9193,
+              "detail": 0.7589,
+              "detailRaw": 0.8474,
+              "detailAdded": 0.1771,
+              "bands": 0.7778
+            },
+            "file": ".impeccable/review/diff/hero/regions/headline.png"
+          }
+        ],
+        "regionVerdicts": {
+          "header": "match",
+          "monogram": "match",
+          "headline": "match",
+          "caption": "drift",
+          "portfolio": "drift",
+          "grader": "match",
+          "footer": "match"
+        },
+        "at": "2026-11-08T07:05:30.051Z"
+      },
+      "forced": null,
+      "readingsSeen": {},
+      "records": 1,
+      "history": [
+        {
+          "at": "2026-11-08T07:05:30.051Z",
+          "score": 0.9658,
+          "worstIds": [
+            "portfolio",
+            "caption",
+            "headline"
+          ],
+          "regionVerdicts": {
+            "header": "match",
+            "monogram": "match",
+            "headline": "match",
+            "caption": "drift",
+            "portfolio": "drift",
+            "grader": "match",
+            "footer": "match"
+          },
+          "artifactHash": "8e7ccaba6406"
+        }
+      ]
+    },
+    "sections": {
+      "status": "closed",
+      "openedAt": "2026-11-08T07:05:30.051Z",
+      "closedAt": "2026-11-08T07:05:56.286Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-11-08T07:05:56.286Z"
+      },
+      "forced": null
+    },
+    "motion": {
+      "status": "closed",
+      "openedAt": "2026-11-08T07:05:56.286Z",
+      "closedAt": "2026-11-08T07:05:56.309Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no mechanical gate",
+        "at": "2026-11-08T07:05:56.309Z"
+      },
+      "forced": null
+    },
+    "responsive": {
+      "status": "closed",
+      "openedAt": "2026-11-08T07:05:56.309Z",
+      "closedAt": "2026-11-08T07:05:56.659Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "desktop 97% (match)",
+        "score": 0.9658,
+        "sideBySide": "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/desktop/side-by-side.png",
+        "at": "2026-11-08T07:05:56.659Z"
+      },
+      "forced": null
+    },
+    "review": {
+      "status": "closed",
+      "openedAt": "2026-11-08T07:05:56.659Z",
+      "closedAt": "2026-11-08T07:07:12.729Z",
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": {
+    "disposition": "ship",
+    "at": "2026-11-08T07:07:12.728Z",
+    "phaseAtFinish": "review"
+  },
+  "plates": {}
+}

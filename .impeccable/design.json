@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T07:09:02Z",
+  "title": "Design System — ChanakanStudy",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Matte Graphite",
+        "tonalRamp": [
+          "oklch(15.0% 0.0088 224.0)",
+          "oklch(26.4% 0.0088 224.0)",
+          "oklch(37.9% 0.0088 224.0)",
+          "oklch(49.3% 0.0088 224.0)",
+          "oklch(60.7% 0.0088 224.0)",
+          "oklch(72.1% 0.0088 224.0)",
+          "oklch(83.6% 0.0088 224.0)",
+          "oklch(95.0% 0.0088 224.0)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Graphite",
+        "tonalRamp": [
+          "oklch(15.0% 0.0107 229.5)",
+          "oklch(26.4% 0.0107 229.5)",
+          "oklch(37.9% 0.0107 229.5)",
+          "oklch(49.3% 0.0107 229.5)",
+          "oklch(60.7% 0.0107 229.5)",
+          "oklch(72.1% 0.0107 229.5)",
+          "oklch(83.6% 0.0107 229.5)",
+          "oklch(95.0% 0.0107 229.5)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Raised Graphite",
+        "tonalRamp": [
+          "oklch(15.0% 0.0120 214.6)",
+          "oklch(26.4% 0.0120 214.6)",
+          "oklch(37.9% 0.0120 214.6)",
+          "oklch(49.3% 0.0120 214.6)",
+          "oklch(60.7% 0.0120 214.6)",
+          "oklch(72.1% 0.0120 214.6)",
+          "oklch(83.6% 0.0120 214.6)",
+          "oklch(95.0% 0.0120 214.6)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "tonalRamp": [
+          "oklch(15.0% 0.0119 106.6)",
+          "oklch(26.4% 0.0119 106.6)",
+          "oklch(37.9% 0.0119 106.6)",
+          "oklch(49.3% 0.0119 106.6)",
+          "oklch(60.7% 0.0119 106.6)",
+          "oklch(72.1% 0.0119 106.6)",
+          "oklch(83.6% 0.0119 106.6)",
+          "oklch(95.0% 0.0119 106.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Cool Mist",
+        "tonalRamp": [
+          "oklch(15.0% 0.0096 232.4)",
+          "oklch(26.4% 0.0096 232.4)",
+          "oklch(37.9% 0.0096 232.4)",
+          "oklch(49.3% 0.0096 232.4)",
+          "oklch(60.7% 0.0096 232.4)",
+          "oklch(72.1% 0.0096 232.4)",
+          "oklch(83.6% 0.0096 232.4)",
+          "oklch(95.0% 0.0096 232.4)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Slate Rule",
+        "tonalRamp": [
+          "oklch(15.0% 0.0160 226.9)",
+          "oklch(26.4% 0.0160 226.9)",
+          "oklch(37.9% 0.0160 226.9)",
+          "oklch(49.3% 0.0160 226.9)",
+          "oklch(60.7% 0.0160 226.9)",
+          "oklch(72.1% 0.0160 226.9)",
+          "oklch(83.6% 0.0160 226.9)",
+          "oklch(95.0% 0.0160 226.9)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Soft Lime",
+        "tonalRamp": [
+          "oklch(15.0% 0.1305 124.4)",
+          "oklch(26.4% 0.1305 124.4)",
+          "oklch(37.9% 0.1305 124.4)",
+          "oklch(49.3% 0.1305 124.4)",
+          "oklch(60.7% 0.1305 124.4)",
+          "oklch(72.1% 0.1305 124.4)",
+          "oklch(83.6% 0.1305 124.4)",
+          "oklch(95.0% 0.1305 124.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Owner Name",
+        "purpose": "Primary owner identification."
+      },
+      "headline": {
+        "displayName": "Intro Caption",
+        "purpose": "Short line under the owner name."
+      },
+      "title": {
+        "displayName": "Destination Title",
+        "purpose": "Name of each destination."
+      },
+      "body": {
+        "displayName": "Status Text",
+        "purpose": "Details revealed below a destination."
+      },
+      "label": {
+        "displayName": "Destination Caption",
+        "purpose": "Supporting label in a destination row."
+      },
+      "brand": {
+        "displayName": "Brand Label",
+        "purpose": "Owner name beside the header mark."
+      }
+    },
+    "motion": [
+      {
+        "name": "destination-arrow",
+        "value": "transform 180ms ease-out",
+        "purpose": "Turns the arrow as the disclosure changes state."
+      },
+      {
+        "name": "destination-arrow-reduced",
+        "value": "none",
+        "purpose": "Applies the arrow rotation immediately when reduced motion is enabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-width",
+        "value": "(max-width: 40rem)"
+      },
+      {
+        "name": "compact-height",
+        "value": "(max-height: 48rem) and (min-width: 40rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Brand Lockup",
+      "kind": "custom",
+      "refersTo": "brand-lockup",
+      "description": "CS mark and owner name divided by a fine rule.",
+      "html": "<div class=\"ds-brand-lockup\"><svg class=\"ds-brand-mark\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 100\" fill=\"#cdef8c\">\n  <path d=\"M26 0h68L70 24H35L24 35v31l11 10h54l-24 24H26L0 74V26Z\"/>\n  <path d=\"M110 0h70l-24 24h-39l-8 8 8 6h38l25 24v13l-25 25H80l24-24h42l8-8-7-6h-37L85 37V25Z\"/>\n</svg><span class=\"ds-brand-name\">ChanakanStudy</span></div>",
+      "css": ".ds-brand-lockup {\n  display: flex;\n  align-items: center;\n  gap: 1.375rem;\n  padding: 1rem;\n  color: var(--color-text, #f4f4eb);\n  background: var(--color-background, #0f1416);\n}\n.ds-brand-mark { display: block; width: 48px; height: 27px; }\n.ds-brand-mark path { fill: var(--color-accent, #cdef8c); }\n.ds-brand-name {\n  padding-inline-start: 1.375rem;\n  border-inline-start: 1px solid var(--color-line, #505b60);\n  font-family: var(--font-title, Almarai, system-ui, sans-serif);\n  font-size: 1.5rem;\n  font-weight: 700;\n  line-height: 1.25;\n}\n@media (max-width: 40rem) {\n  .ds-brand-lockup { gap: 0.75rem; }\n  .ds-brand-mark { width: 2.125rem; height: auto; }\n  .ds-brand-name { padding-inline-start: 0.75rem; font-size: 1rem; }\n}\n"
+    },
+    {
+      "name": "Destination Navigation",
+      "kind": "nav",
+      "refersTo": "destination-panel",
+      "description": "A framed group of native disclosures for pending destinations.",
+      "html": "<div class=\"ds-destinations\" role=\"group\" aria-label=\"Explore ChanakanStudy\">\n        <details name=\"destinations\">\n          <summary class=\"ds-destination\">\n            <svg class=\"ds-destination-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M3 20h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-9l-3-3H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>\n            </svg>\n            <span class=\"ds-destination-copy\">\n              <span class=\"ds-destination-title\">Portfolio</span>\n              <span class=\"ds-destination-caption\">Selected work</span>\n            </span>\n            <svg class=\"ds-destination-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M3 12h17m-7-7 7 7-7 7\"/>\n            </svg>\n          </summary>\n          <p class=\"ds-destination-status\">The portfolio is in preparation.</p>\n        </details>\n\n        <details name=\"destinations\">\n          <summary class=\"ds-destination\">\n            <svg class=\"ds-destination-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M7 7l-5 5 5 5m10-10 5 5-5 5M14.5 4l-5 16\"/>\n            </svg>\n            <span class=\"ds-destination-copy\">\n              <span class=\"ds-destination-title\">Grader</span>\n              <span class=\"ds-destination-caption\">Tools</span>\n            </span>\n            <svg class=\"ds-destination-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M3 12h17m-7-7 7 7-7 7\"/>\n            </svg>\n          </summary>\n          <p class=\"ds-destination-status\">Grader is in preparation.</p>\n        </details>\n      </div>",
+      "css": ".ds-destinations {\n  font-family: var(--font-body, system-ui, sans-serif);\n  color: var(--color-text, #f4f4eb);\n  border: 1px solid var(--color-line, #505b60);\n  border-radius: var(--radius-panel, 0.75rem);\n  background: var(--color-surface, #151b1e);\n}\n\n.ds-destinations details + details {\n  border-block-start: 1px solid var(--color-line, #505b60);\n}\n\n.ds-destinations details:first-child .ds-destination {\n  border-start-start-radius: calc(var(--radius-panel, 0.75rem) - 1px);\n  border-start-end-radius: calc(var(--radius-panel, 0.75rem) - 1px);\n}\n\n.ds-destinations details:last-child:not([open]) .ds-destination {\n  border-end-start-radius: calc(var(--radius-panel, 0.75rem) - 1px);\n  border-end-end-radius: calc(var(--radius-panel, 0.75rem) - 1px);\n}\n\n.ds-destination {\n  display: grid;\n  min-block-size: clamp(5.5rem, 8.15vw, 7.875rem);\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: clamp(1rem, 3.2vw, 3rem);\n  padding: 0.875rem clamp(1rem, 2.9vw, 2.75rem);\n  list-style: none;\n  cursor: pointer;\n}\n\n.ds-destination::-webkit-details-marker {\n  display: none;\n}\n\n.ds-destination:is(:hover, :focus-visible) {\n  background: var(--color-hover, #1c2426);\n}\n\n.ds-destination:focus-visible {\n  outline: 2px solid var(--color-accent, #cdef8c);\n  outline-offset: -3px;\n}\n\n.ds-destination-icon,\n.ds-destination-arrow {\n  display: block;\n  color: var(--color-accent, #cdef8c);\n  fill: none;\n  stroke: currentColor;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-width: 1.9;\n}\n\n.ds-destination-icon {\n  inline-size: clamp(1.75rem, 3.4vw, 3.25rem);\n}\n\n.ds-destination-arrow {\n  inline-size: clamp(1.25rem, 2.5vw, 2.375rem);\n  transition: transform 180ms ease-out;\n}\n\n.ds-destinations details[open] .ds-destination-arrow {\n  transform: rotate(90deg);\n}\n\n.ds-destination-copy {\n  display: grid;\n  gap: 0.1875rem;\n}\n\n.ds-destination-title {\n  font-family: var(--font-title, Almarai, system-ui, sans-serif);\n  font-size: clamp(1.375rem, 2.5vw, 2.375rem);\n  font-weight: 700;\n  line-height: 1.15;\n}\n\n.ds-destination-caption {\n  color: var(--color-muted, #bcc3c7);\n  font-size: clamp(0.9375rem, 1.65vw, 1.5rem);\n  line-height: 1.35;\n}\n\n.ds-destination-status {\n  margin: 0;\n  padding: 0 clamp(1rem, 2.9vw, 2.75rem) 1rem;\n  color: var(--color-muted, #bcc3c7);\n  font-size: 1rem;\n  line-height: 1.5;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ds-destination-arrow {\n    transition: none;\n  }\n}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Launcher",
+    "overview": "The angular CS mark and the owner’s name establish a clear point of arrival. A matte graphite canvas gives the identity room, and the next actions sit together in a single frame.",
+    "keyCharacteristics": [
+      "Lime identifies the mark, navigation icons, and keyboard focus.",
+      "Fine rules separate regions and adjacent destinations.",
+      "Fluid type and spacing carry the same hierarchy to narrow screens."
+    ],
+    "dos": [
+      "Do keep related destinations in one framed group with a fine divider between rows.",
+      "Do preserve the inset lime focus outline and a full-row target.",
+      "Do reserve the disclosure pattern for destinations that show a status in place."
+    ],
+    "donts": []
+  }
+}

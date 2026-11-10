@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scaffold reference: dark-launcher.png</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@700&display=swap">
+  <link rel="stylesheet" href="layout.css">
+  <style>html,body{margin:0}body{background:#0a1818}.region{box-sizing:border-box}.region.text p{white-space:pre-wrap}</style>
+</head>
+<body>
+<!-- Reference only. Every region sits at its measured box inside a comp-aspect frame. Take the boxes (layout.css), keep your own semantic structure. -->
+<main class="comp-frame" style="max-width:1536px">
+  <div class="r-header region chrome" data-region="header"><!-- Quiet brand bar with hairline rule --></div>
+  <div class="r-monogram region chrome" data-region="monogram"><!-- Angular CS lettermark, geometric SVG --></div>
+  <div class="r-headline region text" data-region="headline"><!-- ChanakanStudy, a single bold line --><p style="font-size:var(--r-headline-font);font-family:var(--r-headline-family),sans-serif;font-weight:var(--r-headline-weight);line-height:1.05;margin:0">headline</p></div>
+  <div class="r-caption region text" data-region="caption"><!-- Single line below the owner name --><p style="font-size:var(--r-caption-font);line-height:1.05;margin:0">caption</p></div>
+  <div class="r-portfolio region control" data-region="portfolio"><!-- First destination inside shared launcher frame: rebuild the control's chrome from the crop (comp-spec.mjs --crop portfolio); its ink box, border, fill, radius, and label size are the comp's --></div>
+  <div class="r-grader region control" data-region="grader"><!-- Second destination inside shared launcher frame: rebuild the control's chrome from the crop (comp-spec.mjs --crop grader); its ink box, border, fill, radius, and label size are the comp's --></div>
+  <div class="r-footer region chrome" data-region="footer"><!-- Page end with a rule and centered name --></div>
+</main>
+</body>
+</html>

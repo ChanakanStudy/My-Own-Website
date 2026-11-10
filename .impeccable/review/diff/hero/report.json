@@ -1,0 +1,328 @@
+{
+  "tool": "comp-diff",
+  "version": 1,
+  "createdAt": "2026-11-08T07:05:30.021Z",
+  "label": "hero",
+  "comp": ".impeccable/mocks/dark-launcher.png",
+  "build": ".impeccable/review/hero-repro.png",
+  "spec": ".impeccable/build/spec.json",
+  "compSize": "1536x1024",
+  "buildSize": "1536x1024",
+  "align": "top",
+  "overall": 0.9658,
+  "verdict": "match",
+  "scores": {
+    "overall": 0.9658,
+    "structure": 0.9815,
+    "color": 0.9779,
+    "colorIntersection": 0.9597,
+    "paletteMatch": 0.9877,
+    "detail": 0.911,
+    "detailRaw": 0.911,
+    "detailAdded": 0,
+    "bands": 1
+  },
+  "palette": {
+    "comp": [
+      {
+        "hex": "#0a1818",
+        "coverage": 0.9652
+      },
+      {
+        "hex": "#f7f7ec",
+        "coverage": 0.0162
+      },
+      {
+        "hex": "#c8e887",
+        "coverage": 0.0066
+      },
+      {
+        "hex": "#242434",
+        "coverage": 0.0059
+      },
+      {
+        "hex": "#3f4d4d",
+        "coverage": 0.0044
+      },
+      {
+        "hex": "#585868",
+        "coverage": 0.0018
+      }
+    ],
+    "build": [
+      {
+        "hex": "#0a1818",
+        "coverage": 0.9622
+      },
+      {
+        "hex": "#f8f8e8",
+        "coverage": 0.0184
+      },
+      {
+        "hex": "#585868",
+        "coverage": 0.0107
+      },
+      {
+        "hex": "#c8e888",
+        "coverage": 0.0078
+      },
+      {
+        "hex": "#b8c8c8",
+        "coverage": 0.0008
+      }
+    ]
+  },
+  "regions": [
+    {
+      "id": "header",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.1,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9093,
+        "structure": 0.9918,
+        "color": 0.9592,
+        "colorIntersection": 0.9268,
+        "paletteMatch": 0.9767,
+        "detail": 0.8093,
+        "detailRaw": 0.8093,
+        "detailAdded": 0,
+        "bands": 0.8
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 23,
+          "y": 23,
+          "w": 1490,
+          "h": 53
+        },
+        "build": {
+          "x": 23,
+          "y": 23,
+          "w": 1490,
+          "h": 53
+        }
+      }
+    },
+    {
+      "id": "monogram",
+      "x": 0.4,
+      "y": 0.2,
+      "w": 0.2,
+      "h": 0.2,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.8935,
+        "structure": 0.8686,
+        "color": 0.9046,
+        "colorIntersection": 0.8187,
+        "paletteMatch": 0.9509,
+        "detail": 0.8833,
+        "detailRaw": 0.8937,
+        "detailAdded": 0.0208,
+        "bands": 0.95
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 16,
+          "w": 308,
+          "h": 189
+        },
+        "build": {
+          "x": 0,
+          "y": 16,
+          "w": 308,
+          "h": 189
+        }
+      }
+    },
+    {
+      "id": "headline",
+      "x": 0.2624,
+      "y": 0.3408,
+      "w": 0.4766,
+      "h": 0.0996,
+      "kind": "text",
+      "score": {
+        "overall": 0.8021,
+        "structure": 0.7937,
+        "color": 0.8543,
+        "colorIntersection": 0.7336,
+        "paletteMatch": 0.9193,
+        "detail": 0.7589,
+        "detailRaw": 0.8474,
+        "detailAdded": 0.1771,
+        "bands": 0.7778
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 11,
+          "y": 7,
+          "w": 713,
+          "h": 89
+        },
+        "build": {
+          "x": 16,
+          "y": 7,
+          "w": 701,
+          "h": 92
+        }
+      }
+    },
+    {
+      "id": "caption",
+      "x": 0.4056,
+      "y": 0.4004,
+      "w": 0.2943,
+      "h": 0.0234,
+      "kind": "text",
+      "score": {
+        "overall": 0.718,
+        "structure": 0.628,
+        "color": 0.8284,
+        "colorIntersection": 0.6877,
+        "paletteMatch": 0.9041,
+        "detail": 0.8125,
+        "detailRaw": 0.8646,
+        "detailAdded": 0.1042,
+        "bands": 0.75
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 6,
+          "y": 0,
+          "w": 440,
+          "h": 29
+        },
+        "build": {
+          "x": 5,
+          "y": 0,
+          "w": 447,
+          "h": 48
+        }
+      }
+    },
+    {
+      "id": "portfolio",
+      "x": 0.3288,
+      "y": 0.5586,
+      "w": 0.1094,
+      "h": 0.0762,
+      "kind": "control",
+      "score": {
+        "overall": 0.6844,
+        "structure": 0.5549,
+        "color": 0.8161,
+        "colorIntersection": 0.6642,
+        "paletteMatch": 0.8978,
+        "detail": 0.7456,
+        "detailRaw": 0.7821,
+        "detailAdded": 0.0729,
+        "bands": 0.9636
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 11,
+          "y": 6,
+          "w": 152,
+          "h": 63
+        },
+        "build": {
+          "x": 7,
+          "y": 4,
+          "w": 153,
+          "h": 67
+        }
+      }
+    },
+    {
+      "id": "grader",
+      "x": 0.3288,
+      "y": 0.7002,
+      "w": 0.0898,
+      "h": 0.0586,
+      "kind": "control",
+      "score": {
+        "overall": 0.8149,
+        "structure": 0.8255,
+        "color": 0.8606,
+        "colorIntersection": 0.7565,
+        "paletteMatch": 0.9166,
+        "detail": 0.7112,
+        "detailRaw": 0.732,
+        "detailAdded": 0.0417,
+        "bands": 0.7714
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 10,
+          "y": 0,
+          "w": 117,
+          "h": 49
+        },
+        "build": {
+          "x": 6,
+          "y": 0,
+          "w": 117,
+          "h": 51
+        }
+      }
+    },
+    {
+      "id": "footer",
+      "x": 0,
+      "y": 0.9,
+      "w": 1,
+      "h": 0.1,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.8955,
+        "structure": 0.9895,
+        "color": 0.9562,
+        "colorIntersection": 0.9391,
+        "paletteMatch": 0.9655,
+        "detail": 0.6407,
+        "detailRaw": 0.6511,
+        "detailAdded": 0.0208,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 23,
+          "y": 27,
+          "w": 1490,
+          "h": 45
+        },
+        "build": {
+          "x": 23,
+          "y": 26,
+          "w": 1490,
+          "h": 50
+        }
+      }
+    }
+  ],
+  "files": {
+    "sideBySide": "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/side-by-side.png",
+    "heatmap": "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/heatmap.png",
+    "regionFiles": [
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/header.png",
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/monogram.png",
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/headline.png",
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/caption.png",
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/portfolio.png",
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/grader.png",
+      "/Users/chanakanstudy/My Own Website/.impeccable/review/diff/hero/regions/footer.png"
+    ]
+  }
+}
