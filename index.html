@@ -1,64 +1,274 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ChanakanStudy’s personal home for work and tools.">
-  <meta name="theme-color" content="#0f1416">
-  <title>ChanakanStudy</title>
+  <title>ชนกันต์ ชุ่มอภัย · Chanakan Chumapai</title>
+  <meta name="description" content="Portfolio of Chanakan Chumapai: software projects, international invention awards and activities.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:title" content="Chanakan Chumapai · Portfolio">
+  <meta property="og:description" content="Software projects, international invention awards and activities.">
+  <meta property="og:image" content="assets/img/chemma-booth.webp">
   <link rel="icon" type="image/svg+xml" href="assets/cs-mark.svg">
+  <link rel="preload" href="assets/fonts/noto-serif-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <img class="brand-mark" src="assets/cs-mark.svg" width="48" height="27" alt="">
-    <span class="brand-name">ChanakanStudy</span>
+  <span hidden data-title-th="ชนกันต์ ชุ่มอภัย · แฟ้มสะสมผลงาน" data-title-en="Chanakan Chumapai · Portfolio"></span>
+  <a class="skip" href="#main"><span lang="th">ข้ามไปเนื้อหา</span><span lang="en">Skip to content</span></a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <a class="wordmark" href="#top"><span lang="th">ชนกันต์ ชุ่มอภัย</span><span lang="en">Chanakan Chumapai</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#awards"><span lang="th">รางวัล</span><span lang="en">Awards</span></a>
+        <a href="#projects"><span lang="th">โครงงาน</span><span lang="en">Projects</span></a>
+        <a href="#activities"><span lang="th">กิจกรรม</span><span lang="en">Activities</span></a>
+        <a href="#reflection"><span lang="th">สิ่งที่ได้เรียนรู้</span><span lang="en">Reflection</span></a>
+      </nav>
+      <button class="lang" type="button">EN</button>
+    </div>
   </header>
 
-  <main>
-    <section class="launcher" aria-labelledby="page-title">
-      <div class="intro">
-        <img class="intro-mark" src="assets/cs-mark.svg" width="180" height="100" alt="">
-        <h1 id="page-title">ChanakanStudy</h1>
-        <p class="tagline">My work and tools, in one place.</p>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="kicker"><span lang="th">แฟ้มสะสมผลงาน · ปีการศึกษา 2570</span><span lang="en">Portfolio · 2027 admissions</span></p>
+        <h1>
+          <span lang="th">เขียนโค้ดให้<em>คนใช้ได้จริง</em></span>
+          <span lang="en">Code that <em>people can use</em></span>
+        </h1>
+        <p class="lede">
+          <span lang="th">ผมชื่อชนกันต์ (ออโต้) นักเรียนโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย สุพรรณบุรี สนใจซอฟต์แวร์เพื่อการเรียนรู้ ตั้งแต่เกมสอนเคมีไปจนถึงระบบที่ต้องดูแลข้อมูลของผู้ใช้อย่างรับผิดชอบ</span>
+          <span lang="en">I’m Chanakan (Auto), a student at Princess Chulabhorn Science High School Suphanburi. I build software for learning, from a chemistry RPG to systems that have to handle their users’ data responsibly.</span>
+        </p>
+        <figure class="hero-figure">
+          <img src="assets/img/chemma-booth.webp" width="2000" height="1333" alt="" fetchpriority="high">
+          <figcaption>
+            <span lang="th">นำเสนอเกม Chemma ที่พัฒนาระหว่างฝึกวิจัยที่ NECTEC สวทช.</span>
+            <span lang="en">Presenting Chemma, the chemistry game I co-developed during research training at NECTEC.</span>
+          </figcaption>
+        </figure>
       </div>
+    </section>
 
-      <div class="destinations" role="group" aria-label="Explore ChanakanStudy">
-        <details name="destinations">
-          <summary class="destination">
-            <svg class="destination-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 20h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-9l-3-3H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
-            </svg>
-            <span class="destination-copy">
-              <span class="destination-title">Portfolio</span>
-              <span class="destination-caption">Selected work</span>
-            </span>
-            <svg class="destination-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12h17m-7-7 7 7-7 7"/>
-            </svg>
-          </summary>
-          <p class="destination-status">The portfolio is in preparation.</p>
-        </details>
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="portrait"><img src="assets/img/portrait.webp" width="212" height="273" alt="ชนกันต์ ชุ่มอภัย / Chanakan Chumapai"></div>
+        <div>
+          <p class="kicker" id="about-title"><span lang="th">เกี่ยวกับผม</span><span lang="en">About</span></p>
+          <p class="lede">
+            <span lang="th">ผมเริ่มเขียน Python ตอนมัธยมต้น สิ่งที่ทำให้สนุกไม่ใช่ตอนที่โปรแกรมตอบถูก แต่เป็นตอนที่ต้องหาเหตุผลว่าทำไมวิธีหนึ่งจึงดีกว่าอีกวิธี</span>
+            <span lang="en">I started writing Python in lower secondary school. The fun part was never getting the right answer. It was working out why one approach beats another.</span>
+          </p>
+          <p>
+            <span lang="th">ครั้งแรกที่สมัครค่าย สอวน. คอมพิวเตอร์ ผมไม่ผ่าน จึงฝึก C++ และแก้โจทย์สม่ำเสมอจนได้เข้าค่าย 1 ในปีถัดมา ต่อมาได้ฝึกวิจัยที่ NECTEC สวทช. 304 ชั่วโมง ร่วมพัฒนาเกม Chemma และรับผิดชอบเว็บไซต์ทั้งระบบของ Focusa เป้าหมายของผมคือสร้างแพลตฟอร์มฝึกเขียนโปรแกรมที่เข้าถึงได้ฟรี แนะนำแบบฝึกหัดให้เหมาะกับผู้เรียนแต่ละคน และดูแลข้อมูลของผู้เรียนอย่างปลอดภัย</span>
+            <span lang="en">The first time I applied to the POSN computer camp, I didn’t get in. I went back to C++ and practised problems steadily until I made Camp 1 the next year. Since then I’ve done 304 hours of research training at NECTEC, co-developed the Chemma game, and built the whole web stack for Focusa. My goal is a free programming practice platform that recommends exercises to each learner and keeps their data safe.</span>
+          </p>
+          <dl class="facts">
+            <div><dt><span lang="th">โรงเรียน</span><span lang="en">School</span></dt><dd><span lang="th">จุฬาภรณราชวิทยาลัย สุพรรณบุรี</span><span lang="en">PCSHS Suphanburi</span></dd></div>
+            <div><dt><span lang="th">สนใจ</span><span lang="en">Interests</span></dt><dd><span lang="th">วิทยาการคอมพิวเตอร์</span><span lang="en">Computer Science</span></dd></div>
+            <div><dt><span lang="th">อีเมล</span><span lang="en">Email</span></dt><dd><a data-email href="#contact">chanakanstudy [at] gmail.com</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/ChanakanStudy">ChanakanStudy</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-        <details name="destinations">
-          <summary class="destination">
-            <svg class="destination-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14.5 4l-5 16"/>
-            </svg>
-            <span class="destination-copy">
-              <span class="destination-title">Grader</span>
-              <span class="destination-caption">Tools</span>
-            </span>
-            <svg class="destination-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12h17m-7-7 7 7-7 7"/>
-            </svg>
-          </summary>
-          <p class="destination-status">Grader is in preparation.</p>
-        </details>
+    <!-- Awards -->
+    <section class="section" id="awards" aria-labelledby="awards-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="th">รางวัล</span><span lang="en">Awards</span></p>
+          <h2 id="awards-title"><span lang="th">เวทีนานาชาติ 4 ประเทศ</span><span lang="en">Four international stages</span></h2>
+        </div>
+
+        <a class="feature" href="focusa.html">
+          <img src="assets/img/focusa-ui.webp" width="1800" height="1010" alt="หน้าจอเกม Focusa / The Focusa game interface" loading="lazy">
+          <div>
+            <span class="medal">Gold Medal · 2026</span>
+            <h3>Focusa</h3>
+            <p>
+              <span lang="th">เกมที่นำหลัก Continuous Performance Test มาใช้สังเกตพฤติกรรมด้านสมาธิของเด็ก ผมรับผิดชอบเว็บไซต์ทั้งระบบ ได้เหรียญทองและ NRCT Honorable Mention Award ที่เซี่ยงไฮ้</span>
+              <span lang="en">A game built on the Continuous Performance Test to observe attention in children. I built the whole web system. Gold Medal and NRCT Honorable Mention Award in Shanghai.</span>
+            </p>
+            <span class="more"><span lang="th">อ่านเรื่องของ Focusa →</span><span lang="en">Read the Focusa story →</span></span>
+          </div>
+        </a>
+
+        <ul class="award-list">
+          <li>
+            <img src="assets/img/kide-cert.webp" width="700" height="989" alt="เกียรติบัตร KIDE 2024 / KIDE 2024 certificate" loading="lazy">
+            <span class="medal silver">Silver Medal · 2024</span>
+            <h4>Dust-Capturing Foam Rubber</h4>
+            <p>KIDE 2024 · Kaohsiung, <span lang="th">ไต้หวัน</span><span lang="en">Taiwan</span></p>
+          </li>
+          <li>
+            <img src="assets/img/siif-cert.webp" width="700" height="1004" alt="เกียรติบัตร SIIF 2024 / SIIF 2024 certificate" loading="lazy">
+            <span class="medal bronze">Bronze Prize · 2024</span>
+            <h4>Terra-Teeth</h4>
+            <p>SIIF 2024 · Seoul, <span lang="th">เกาหลีใต้</span><span lang="en">South Korea</span></p>
+          </li>
+          <li>
+            <img src="assets/img/itex-cert.webp" width="700" height="905" alt="เกียรติบัตร ITEX 2025 / ITEX 2025 certificate" loading="lazy">
+            <span class="medal merit">Special Award · 2025</span>
+            <h4>Soothgiva</h4>
+            <p>ITEX 2025 · Kuala Lumpur, <span lang="th">มาเลเซีย</span><span lang="en">Malaysia</span> · Hong Kong Special Award, WYIE Certificate of Merit</p>
+          </li>
+        </ul>
+
+        <ul class="nat">
+          <li>
+            <span class="place"><span lang="th">ชนะเลิศ</span><span lang="en">1st place</span></span>
+            <div>
+              <h4>R You Ready For Data Analytics</h4>
+              <p><span lang="th">งานสัปดาห์วิทยาศาสตร์แห่งชาติ ส่วนภูมิภาค ม.ศิลปากร (2569) ไม่เคยใช้ภาษา R มาก่อน ต้องเรียนและทำ Data Cleansing, Regression, Visualization ในเวลาจำกัด</span><span lang="en">National Science Week regional round, Silpakorn University (2026). I had never used R before and had to learn it, then clean, model and visualise data against the clock.</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="place"><span lang="th">รองชนะเลิศอันดับ 1</span><span lang="en">1st runner-up</span></span>
+            <div>
+              <h4><span lang="th">อบรม AI &amp; Machine Learning</span><span lang="en">AI &amp; Machine Learning programme</span></h4>
+              <p><span lang="th">หลักสูตรนวัตกรรมและเทคโนโลยีแห่งอนาคต (2568)</span><span lang="en">Future Innovation and Technology programme (2025).</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="place"><span lang="th">รองชนะเลิศอันดับ 2</span><span lang="en">2nd runner-up</span></span>
+            <div>
+              <h4><span lang="th">เปิดกล่องชอล์ก ม.เชียงใหม่ · Aspitect</span><span lang="en">Open Chalkbox, Chiang Mai University · Aspitect</span></h4>
+              <p><span lang="th">ระบบไทเทรตแบบย้อนกลับวัดปริมาณแอสไพริน ด้วย GoGo Board และเซนเซอร์ ระดับชาติ (2568)</span><span lang="en">An automated back-titration rig for measuring aspirin, built on GoGo Board and sensors. National level (2025).</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="place"><span lang="th">ผลประเมินดีเยี่ยม</span><span lang="en">Rated excellent</span></span>
+            <div>
+              <h4><span lang="th">ฝึกปฏิบัติการวิจัย NECTEC สวทช.</span><span lang="en">Research training at NECTEC, NSTDA</span></h4>
+              <p><span lang="th">ห้องปฏิบัติการ Educational AI, 10 มี.ค.–8 พ.ค. 2569 รวม 304 ชั่วโมง</span><span lang="en">Educational AI lab, 10 Mar–8 May 2026, 304 hours.</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="th">โครงงาน</span><span lang="en">Projects</span></p>
+          <h2 id="projects-title"><span lang="th">สิ่งที่ผมสร้าง</span><span lang="en">Things I’ve built</span></h2>
+        </div>
+
+        <article class="project">
+          <figure>
+            <img src="assets/img/chemma-quest.webp" width="1600" height="776" alt="หน้าจอภารกิจใน Chemma / A quest screen in Chemma" loading="lazy">
+          </figure>
+          <div>
+            <h3>Chemma</h3>
+            <p>
+              <span lang="th">เกม RPG บนเว็บสำหรับเรียนเรื่องธาตุ สารประกอบ และปฏิกิริยาเคมี พัฒนาระหว่างฝึกวิจัยที่ NECTEC ผมออกแบบแผนที่และเขียน Logic หลักของการเคลื่อนที่ ระบบ NPC และระบบภารกิจ โจทย์ที่ยากที่สุดคือสถานะของภารกิจ บทสนทนากับ NPC ต้องเปลี่ยนตามว่าผู้เล่นยังไม่รับ กำลังทำ หรือทำสำเร็จแล้ว ซึ่งก็คือการคิดแบบ State Machine</span>
+              <span lang="en">A web RPG for learning elements, compounds and reactions, built during my NECTEC research training. I designed the maps and wrote the core logic for movement, NPCs and quests. The hardest part was quest state: NPC dialogue has to change depending on whether the player hasn’t started, is in progress, or has finished. In other words, a state machine.</span>
+            </p>
+            <ul class="tags"><li>React</li><li>Game design</li><li>State machine</li><li>GitHub / GitLab</li></ul>
+          </div>
+        </article>
+
+        <article class="project flip">
+          <figure>
+            <img src="assets/img/zamar.webp" width="1600" height="890" alt="หน้าจอระบบ Zamar / Zamar dashboard" loading="lazy">
+          </figure>
+          <div>
+            <h3>Zamar</h3>
+            <p>
+              <span lang="th">ระบบเว็บ e-Logbook สำหรับกิจกรรมพัฒนาผู้เรียน รวมการส่งงาน หลักฐาน การตรวจ และการติดตามสถานะไว้ในที่เดียว รองรับนักเรียน ครู และผู้ดูแลระบบ ทำให้ผมได้ฝึกคิดเรื่อง Workflow, User Role และสถานะของข้อมูลอย่างจริงจัง</span>
+              <span lang="en">A web e-logbook for student development activities. It puts submissions, evidence, review and status tracking in one place for students, teachers and admins. It made me think seriously about workflows, user roles and data state.</span>
+            </p>
+            <ul class="tags"><li>Web app</li><li>Multi-role</li><li>Workflow</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <figure>
+            <img src="assets/img/aspitect.webp" width="978" height="790" alt="รับรางวัลเปิดกล่องชอล์ก / Award ceremony at Open Chalkbox" loading="lazy">
+            <figcaption><span lang="th">รองชนะเลิศอันดับ 2 เปิดกล่องชอล์ก ม.เชียงใหม่</span><span lang="en">2nd runner-up at Open Chalkbox, Chiang Mai University.</span></figcaption>
+          </figure>
+          <div>
+            <h3>Aspitect</h3>
+            <p>
+              <span lang="th">ระบบไทเทรตแบบย้อนกลับวัดปริมาณแอสไพรินในยาแก้ปวด ใช้ GoGo Board และเซนเซอร์แทนการดูจุดยุติด้วยตา ผมทำทั้งฮาร์ดแวร์และซอฟต์แวร์ และได้เรียนรู้ว่าโค้ดที่ถูกต้องไร้ประโยชน์ ถ้าไม่เข้าใจว่าข้อมูลจากเซนเซอร์กำลังบอกอะไร</span>
+              <span lang="en">An automated back-titration system that measures aspirin in painkillers, using GoGo Board and sensors instead of judging the end point by eye. I did both the hardware and the software, and learned that correct code is useless if you don’t understand what the sensor data is telling you.</span>
+            </p>
+            <ul class="tags"><li>GoGo Board</li><li>Sensors</li><li>Chemistry</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section class="section" id="activities" aria-labelledby="activities-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="th">กิจกรรม</span><span lang="en">Activities</span></p>
+          <h2 id="activities-title"><span lang="th">นอกห้องเรียน</span><span lang="en">Beyond the classroom</span></h2>
+        </div>
+        <div class="gallery">
+          <figure><img src="assets/img/volunteer.webp" width="1800" height="1200" alt="ค่ายจิตอาสาวัดไผ่จรเข้ / Volunteer camp at Wat Phai Chorakhe" loading="lazy"></figure>
+          <figure><img src="assets/img/council.webp" width="1400" height="786" alt="กิจกรรมเลือกตั้งคณะกรรมการนักเรียน / Student council election event" loading="lazy"></figure>
+        </div>
+        <div class="acts">
+          <div>
+            <p class="role"><span lang="th">รองประธานนักเรียน · 2568–69</span><span lang="en">Student council vice-president · 2025–26</span></p>
+            <h4><span lang="th">คณะกรรมการนักเรียน</span><span lang="en">Student council</span></h4>
+            <p><span lang="th">ประสานฝ่ายต่าง ๆ แบ่งงานให้ทีม และแก้ปัญหาเฉพาะหน้าเมื่อแผนใช้ไม่ได้ ผู้นำไม่ต้องคุมทุกอย่างเอง แต่ต้องทำให้ทีมเดินต่อได้</span><span lang="en">Coordinating teams, splitting work and fixing things on the spot when plans failed. A leader doesn’t have to control everything, but has to keep the team moving.</span></p>
+          </div>
+          <div>
+            <p class="role"><span lang="th">พี่ฐานและผู้จัด</span><span lang="en">Station lead and organiser</span></p>
+            <h4><span lang="th">ค่ายจิตอาสา “พี่ จภ สอนน้อง”</span><span lang="en">“PCSHS Teaches Juniors” camp</span></h4>
+            <p><span lang="th">เรื่องที่เราเห็นว่าง่ายอาจยากสำหรับน้อง ต้องสังเกตความเข้าใจจากสิ่งที่น้องลงมือทำ ไม่ใช่จากคำว่าเข้าใจแล้ว</span><span lang="en">What feels easy to me can be hard for a junior. I learned to check understanding by what they can do, not by them saying they get it.</span></p>
+          </div>
+          <div>
+            <p class="role"><span lang="th">นักดนตรี</span><span lang="en">Musician</span></p>
+            <h4>Open House</h4>
+            <p><span lang="th">การแสดงที่ดีเกิดจากการรับฟังและทำงานร่วมกันของทั้งทีม และได้ฝึกควบคุมความตื่นเต้น</span><span lang="en">A good performance comes from the whole band listening to each other. It also taught me to handle stage nerves.</span></p>
+          </div>
+          <div>
+            <p class="role"><span lang="th">ค่าย 1 · 2568</span><span lang="en">Camp 1 · 2025</span></p>
+            <h4><span lang="th">ค่าย สอวน. คอมพิวเตอร์</span><span lang="en">POSN Computer Olympiad camp</span></h4>
+            <p><span lang="th">เปลี่ยนเกณฑ์ตัดสินคำตอบจาก “รันผ่าน” เป็น “อธิบายได้ว่าทำไมถูก เหมาะกับขนาดข้อมูล และรับกรณีขอบได้”</span><span lang="en">Changed my bar for a solution from “it runs” to “I can explain why it’s correct, why it fits the input size, and how it handles edge cases.”</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="section reflect" id="reflection" aria-labelledby="reflection-title">
+      <div class="narrow">
+        <p class="kicker" id="reflection-title"><span lang="th">สิ่งที่ได้เรียนรู้</span><span lang="en">Reflection</span></p>
+        <blockquote>
+          <span lang="th">โปรแกรมที่ทำงานถูกต้อง ไม่ได้แปลว่าเครื่องมือวัดได้แม่นยำ และโค้ดที่ถูกต้องยังไม่พอ ถ้าผู้ใช้ไม่รู้ว่าต้องทำอะไรต่อ</span>
+          <span lang="en">A program that runs correctly doesn’t mean the tool measures accurately. And correct code isn’t enough if the user doesn’t know what to do next.</span>
+        </blockquote>
+        <ul class="lessons">
+          <li><strong><span lang="th">เข้าใจปัญหาก่อนเขียนโค้ด</span><span lang="en">Understand the problem first</span></strong><span lang="th">จาก Aspitect: ต้องรู้ว่าข้อมูลจากเซนเซอร์บอกอะไร ก่อนจะเชื่อตัวเลข</span><span lang="en">From Aspitect: know what the sensor data means before trusting a number.</span></li>
+          <li><strong><span lang="th">ข้อมูลผู้ใช้คือความรับผิดชอบ</span><span lang="en">User data is a responsibility</span></strong><span lang="th">จาก Focusa: สิทธิ์การเข้าถึง การเก็บ API Key และขอบเขตการใช้ข้อมูลของเด็ก</span><span lang="en">From Focusa: access rights, API key storage and limits on how children’s data is used.</span></li>
+          <li><strong><span lang="th">ทดสอบก่อนส่งมอบ</span><span lang="en">Test before you hand over</span></strong><span lang="th">จาก NECTEC: แยกปัญหาให้เล็กพอที่จะทดสอบได้ และสื่อสารกับทีมให้ชัด</span><span lang="en">From NECTEC: break problems small enough to test, and tell the team clearly what changed.</span></li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">ChanakanStudy</footer>
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="kicker"><span lang="th">ติดต่อ</span><span lang="en">Contact</span></p>
+      <h2><span lang="th">ยินดีพูดคุยครับ</span><span lang="en">Happy to talk.</span></h2>
+      <div class="contact">
+        <a data-email href="#contact">chanakanstudy [at] gmail.com</a>
+        <a href="https://github.com/ChanakanStudy">github.com/ChanakanStudy</a>
+      </div>
+      <p class="colophon"><span lang="th">© 2569 ชนกันต์ ชุ่มอภัย · เขียนด้วย HTML และ CSS ล้วน</span><span lang="en">© 2026 Chanakan Chumapai · Hand-written HTML and CSS.</span></p>
+    </div>
+  </footer>
 </body>
 </html>
