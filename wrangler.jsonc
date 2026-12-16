@@ -1,0 +1,10 @@
+{
+  // Static site served by Cloudflare Workers.
+  // Production runs `wrangler deploy`; PR builds run `wrangler preview`, which needs `previews`.
+  "name": "myown",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "previews": {}
+}
