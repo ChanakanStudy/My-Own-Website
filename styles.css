@@ -220,8 +220,143 @@ input:focus-visible, select:focus-visible { outline: 0; border-color: var(--ink)
 }
 .card.narrow { inline-size: min(100%, 420px); }
 .card h1 { margin-block-end: -8px; }
-.auth .btn { inline-size: 100%; min-block-size: 40px; }
-.auth .btn.primary { margin-block-start: 4px; }
+
+/* ---------- sign in: a ring of today ----------
+   The ring is a 24-hour clock that starts at midnight at the top.
+   Its arc shows how much of today has passed; its color follows the time of day. */
+
+.login-view {
+  --tod: #0a84ff;
+  --l-bg: #fbfbfd;
+  --l-ink: #1d1d1f;
+  --l-ink-2: #6e6e73;
+  --l-hair: #d2d2d7;
+  display: grid; place-items: center;
+  min-block-size: 100svh; padding: 48px 24px;
+  background: var(--l-bg); color: var(--l-ink);
+}
+.login-view[data-tod="dawn"]  { --tod: #ff9f0a; }
+.login-view[data-tod="day"]   { --tod: #0a84ff; }
+.login-view[data-tod="dusk"]  { --tod: #ff375f; }
+.login-view[data-tod="night"] { --tod: #5e5ce6; }
+
+.login-stage {
+  display: grid; grid-template-columns: auto minmax(0, 360px);
+  align-items: center; gap: clamp(48px, 9vw, 128px);
+}
+
+.dayring { position: relative; margin: 0; inline-size: clamp(260px, 30vw, 380px); aspect-ratio: 1; }
+.dayring svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+
+.dr-track { fill: none; stroke: #e8e8ed; stroke-width: 10; }
+.dr-arc {
+  --off: 100;
+  fill: none; stroke: var(--tod); stroke-width: 10; stroke-linecap: round;
+  stroke-dasharray: 100 100; stroke-dashoffset: var(--off);
+  transform: rotate(-90deg); transform-origin: 120px 120px;
+  transition: stroke-dashoffset 600ms var(--ease), stroke 600ms var(--ease);
+  animation: dr-draw 1600ms var(--ease) 150ms backwards;
+}
+.dr-hand {
+  --a: 0deg;
+  transform: rotate(var(--a)); transform-origin: 120px 120px;
+  transition: transform 600ms var(--ease);
+  animation: dr-sweep 1600ms var(--ease) 150ms backwards;
+}
+.dr-hand circle { fill: #fff; stroke: var(--tod); stroke-width: 3; transition: stroke 600ms var(--ease); }
+.dr-ticks line { stroke: #c7c7cc; stroke-width: 1.5; stroke-linecap: round; }
+.dr-ticks line.major { stroke: #86868b; stroke-width: 2; }
+
+.dr-face {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; justify-items: center; gap: 4px;
+  animation: l-rise 900ms var(--ease) 500ms backwards;
+}
+.dr-time {
+  font-size: clamp(48px, 5.4vw, 72px); font-weight: 300; line-height: 1;
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+}
+.dr-date { color: var(--l-ink-2); font-size: 15px; }
+
+.signin { display: grid; gap: 0; animation: l-rise 900ms var(--ease) 700ms backwards; }
+.signin h1 { font-size: clamp(32px, 3.4vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.signin h1 span { display: inline-block; white-space: nowrap; }
+.signin-sub { margin-block: 12px 32px; color: var(--l-ink-2); font-size: 17px; }
+
+.fgroup {
+  position: relative;
+  border: 1px solid var(--l-hair); border-radius: 14px;
+  background: #fff;
+}
+.fgroup.shake { animation: l-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+.ff { position: relative; display: block; }
+.ff + .ff { border-block-start: 1px solid var(--l-hair); }
+.ff input {
+  display: block; inline-size: 100%; block-size: 56px;
+  padding: 22px 64px 6px 16px;
+  border: 0; border-radius: 14px; background: transparent;
+  color: var(--l-ink); font: 400 17px/1.2 var(--font);
+}
+.ff input:focus-visible { outline: 0; box-shadow: none; }
+.ff:focus-within { z-index: 1; }
+.ff:focus-within::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  border-radius: 14px; box-shadow: 0 0 0 2px var(--tod);
+}
+.ff:first-child:focus-within::after { border-end-start-radius: 0; border-end-end-radius: 0; }
+.ff:last-of-type:focus-within::after { border-start-start-radius: 0; border-start-end-radius: 0; }
+.ff span {
+  position: absolute; inset-inline-start: 16px; inset-block-start: 17px;
+  color: var(--l-ink-2); font-size: 17px; line-height: 1.2;
+  pointer-events: none; transform-origin: left top;
+  transition: transform 180ms var(--ease), color 180ms var(--ease);
+}
+.ff input:focus + span,
+.ff input:not(:placeholder-shown) + span { transform: translateY(-9px) scale(0.71); }
+
+.go {
+  position: absolute; inset-inline-end: 12px; inset-block-end: 10px; z-index: 2;
+  display: grid; place-items: center;
+  inline-size: 36px; block-size: 36px; padding: 0;
+  border: 1.5px solid #86868b; border-radius: 50%;
+  background: transparent; color: #86868b; cursor: pointer;
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease), transform 120ms var(--ease);
+}
+.go svg { inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.signin:valid .go { background: var(--l-ink); border-color: var(--l-ink); color: #fff; }
+.go:hover { border-color: var(--l-ink); color: var(--l-ink); }
+.signin:valid .go:hover { background: #424245; }
+.go:active { transform: scale(0.92); }
+.go:focus-visible { outline: 2px solid var(--tod); outline-offset: 2px; }
+.go[aria-busy="true"] svg { display: none; }
+.go[aria-busy="true"]::before {
+  content: ""; inline-size: 16px; block-size: 16px; border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.35); border-block-start-color: #fff;
+  animation: l-spin 700ms linear infinite;
+}
+
+.signin .form-error { min-block-size: 24px; margin-block-start: 12px; font-size: 14px; }
+
+@keyframes dr-draw { from { stroke-dashoffset: 100; } }
+@keyframes dr-sweep { from { transform: rotate(0deg); } }
+@keyframes l-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes l-spin { to { transform: rotate(360deg); } }
+@keyframes l-shake {
+  15%, 85% { transform: translateX(-2px); }
+  30%, 70% { transform: translateX(6px); }
+  45% { transform: translateX(-8px); }
+  60% { transform: translateX(8px); }
+}
+
+@media (max-width: 820px) {
+  .login-view { align-content: start; padding-block: 56px 32px; }
+  .login-stage { grid-template-columns: minmax(0, 400px); gap: 40px; justify-items: center; }
+  .dayring { inline-size: min(260px, 70vw); }
+  .signin { inline-size: 100%; text-align: center; }
+  .signin .fgroup, .signin .form-error { text-align: start; }
+  .signin-sub { margin-block-end: 24px; }
+}
 
 /* ---------- modules ---------- */
 

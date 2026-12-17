@@ -53,6 +53,7 @@ function toast(msg) {
 
 function show(view) {
   for (const v of ['loading', 'setup', 'login', 'planner']) $(`#view-${v}`).hidden = v !== view;
+  if (view === 'login') { buildDayTicks(); renderDayRing(); }
 }
 
 async function guard(fn, failMsg = 'บันทึกไม่สำเร็จ') {
@@ -505,12 +506,25 @@ function bindEvents() {
     e.preventDefault();
     const f = e.target;
     const err = $('#login-error');
+    const go = f.querySelector('.go');
+    const group = $('#login-group');
+    const fail = (msg) => {
+      err.textContent = msg;
+      group.classList.remove('shake');
+      void group.offsetWidth; // restart the shake
+      group.classList.add('shake');
+    };
     err.textContent = '';
+    if (!f.email.value.trim() || !f.password.value) { fail('ใส่อีเมลและรหัสผ่าน'); return; }
+    if (!sb) { fail('ยังเชื่อมต่อไม่ได้ ลองรีเฟรชหน้านี้'); return; }
+    go.setAttribute('aria-busy', 'true');
     const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
-    if (error) err.textContent = error.message.includes('Email not confirmed')
+    go.removeAttribute('aria-busy');
+    if (error) fail(error.message.includes('Email not confirmed')
       ? 'ยังไม่ได้ยืนยันอีเมล เปิดลิงก์ในอีเมลก่อน'
-      : 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+      : 'อีเมลหรือรหัสผ่านไม่ถูกต้อง');
   });
+  $('#login-group').addEventListener('animationend', (e) => e.currentTarget.classList.remove('shake'));
 
   $('#sign-up').addEventListener('click', async () => {
     const f = $('#login-form');
@@ -529,6 +543,41 @@ function bindEvents() {
   });
 }
 
+/* ---------- sign-in day ring ---------- */
+
+function buildDayTicks() {
+  const g = $('#dr-ticks');
+  if (!g || g.childElementCount) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 24; i++) {
+    const major = i % 6 === 0;
+    const a = (i / 24) * 2 * Math.PI;
+    const r1 = 112, r2 = major ? 120 : 117;
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', 120 + r1 * Math.sin(a)); line.setAttribute('y1', 120 - r1 * Math.cos(a));
+    line.setAttribute('x2', 120 + r2 * Math.sin(a)); line.setAttribute('y2', 120 - r2 * Math.cos(a));
+    if (major) line.setAttribute('class', 'major');
+    g.append(line);
+  }
+}
+
+function renderDayRing() {
+  const view = $('#view-login');
+  if (!view || view.hidden) return;
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const frac = mins / 1440;
+  const h = now.getHours();
+  view.dataset.tod = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night';
+  $('#dr-arc').style.setProperty('--off', String(100 - Math.max(frac * 100, 0.01)));
+  $('#dr-hand').style.setProperty('--a', `${frac * 360}deg`);
+  $('#dr-time').textContent = fmtMin(mins);
+  $('#dr-date').textContent = now.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long' });
+  const left = 1440 - mins;
+  const lh = Math.floor(left / 60), lm = left % 60;
+  $('#dr-left').textContent = `วันนี้เหลืออีก ${lh ? `${lh} ชั่วโมง ` : ''}${lm} นาที`;
+}
+
 /* ---------- boot ---------- */
 
 async function enterPlanner(name) {
@@ -545,6 +594,7 @@ async function boot() {
   route();
   window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   setInterval(() => { renderTimetable(); renderToday(); }, 60_000);
+  setInterval(renderDayRing, 15_000);
 
   if (DEMO) {
     api = demoApi();
