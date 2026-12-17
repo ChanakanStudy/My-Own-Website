@@ -4,63 +4,89 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0f1416">
-  <title>ChanakanStudy · ตารางเรียน</title>
-  <link rel="icon" type="image/svg+xml" href="assets/cs-mark.svg">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Everyday with ซูหงอน</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./">
-      <img src="assets/cs-mark.svg" width="40" height="22" alt="">
-      <span>ChanakanStudy</span>
-    </a>
-    <p class="today-date" id="today-date"></p>
-    <div class="account" id="account" hidden>
-      <span class="account-name" id="account-name"></span>
-      <button class="btn ghost" type="button" id="sign-out">ออกจากระบบ</button>
+  <section class="center-view" id="view-loading">
+    <p class="muted">กำลังโหลด…</p>
+  </section>
+
+  <section class="center-view" id="view-setup" hidden>
+    <div class="card narrow">
+      <h1>ยังไม่ได้เชื่อม Supabase</h1>
+      <p class="muted">ใส่ Project URL และ Publishable key ในไฟล์ <code>config.js</code> แล้วรีเฟรชหน้านี้</p>
+      <a class="btn" href="?demo">ดูหน้าตาด้วยข้อมูลตัวอย่าง</a>
     </div>
-  </header>
+  </section>
 
-  <main id="app">
-    <section class="center-view" id="view-loading">
-      <p class="muted">กำลังโหลด…</p>
-    </section>
+  <section class="center-view" id="view-login" hidden>
+    <form class="card narrow auth" id="login-form" novalidate>
+      <h1>Everyday with ซูหงอน</h1>
+      <p class="muted">เข้าสู่ระบบ</p>
+      <label class="field">อีเมล
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label class="field">รหัสผ่าน
+        <input type="password" name="password" required minlength="8" autocomplete="current-password">
+      </label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn primary" type="submit">เข้าสู่ระบบ</button>
+      <button class="btn ghost" type="button" id="sign-up">สร้างบัญชีใหม่</button>
+    </form>
+  </section>
 
-    <section class="center-view" id="view-setup" hidden>
-      <div class="card narrow">
-        <h1>ยังไม่ได้เชื่อม Supabase</h1>
-        <p class="muted">ใส่ Project URL และ Publishable key ในไฟล์ <code>config.js</code> แล้วรีเฟรชหน้านี้</p>
-        <a class="btn" href="?demo">ดูหน้าตาด้วยข้อมูลตัวอย่าง</a>
+  <div class="shell" id="view-planner" hidden>
+    <aside class="desk">
+      <a class="brand" href="#today">
+        <span>Everyday <span class="brand-2">with ซูหงอน</span></span>
+      </a>
+      <nav class="index" aria-label="สารบัญ">
+        <a href="#today" data-tab="today">วันนี้</a>
+        <a href="#timetable" data-tab="timetable">ตารางเรียน</a>
+        <a href="#homework" data-tab="homework">การบ้าน <span class="count" id="hw-count"></span></a>
+      </nav>
+      <div class="account" id="account" hidden>
+        <span class="account-name" id="account-name"></span>
+        <button class="btn ghost" type="button" id="sign-out">ออกจากระบบ</button>
       </div>
-    </section>
+    </aside>
 
-    <section class="center-view" id="view-login" hidden>
-      <form class="card narrow auth" id="login-form" novalidate>
-        <h1>เข้าสู่ระบบ</h1>
-        <p class="muted">ตารางเรียนและการบ้านของคุณ เห็นได้คนเดียว</p>
-        <label class="field">อีเมล
-          <input type="email" name="email" required autocomplete="email">
-        </label>
-        <label class="field">รหัสผ่าน
-          <input type="password" name="password" required minlength="8" autocomplete="current-password">
-        </label>
-        <p class="form-error" id="login-error" role="alert"></p>
-        <button class="btn primary" type="submit">เข้าสู่ระบบ</button>
-        <button class="btn ghost" type="button" id="sign-up">สร้างบัญชีใหม่</button>
-      </form>
-    </section>
-
-    <section class="planner" id="view-planner" hidden>
+    <main class="sheet" id="app">
       <p class="demo-note" id="demo-note" hidden>โหมดข้อมูลตัวอย่าง: แก้ได้ แต่รีเฟรชแล้วหาย</p>
 
-      <section class="panel timetable-panel" aria-labelledby="tt-title">
-        <div class="panel-head">
-          <h2 id="tt-title">ตารางเรียน</h2>
+      <section class="module day" data-module="today" aria-labelledby="day-name">
+        <header class="day-head">
+          <p class="day-num" id="day-num" aria-hidden="true"></p>
+          <div class="day-title">
+            <h1 id="day-name"></h1>
+            <p id="today-date"></p>
+          </div>
+          <p class="day-sum" id="day-sum"></p>
+        </header>
+        <div class="day-body">
+          <section class="agenda-wrap" aria-label="กำหนดการวันนี้">
+            <ol class="agenda" id="today-list"></ol>
+          </section>
+          <section class="week" aria-labelledby="week-title">
+            <div class="panel-head">
+              <h2 id="week-title">ต้องส่งใน 7 วัน</h2>
+              <a class="link" href="#homework">ดูทั้งหมด</a>
+            </div>
+            <div class="hw-list" id="week-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="module" data-module="timetable" aria-labelledby="tt-title" hidden>
+        <div class="module-head">
+          <h1 id="tt-title">ตารางเรียน</h1>
           <div class="panel-actions">
             <button class="btn ghost" type="button" id="manage-subjects">จัดการวิชา</button>
             <button class="btn" type="button" id="add-class">
@@ -72,50 +98,40 @@
         <div class="timetable" id="timetable"></div>
       </section>
 
-      <div class="side">
-        <section class="panel" aria-labelledby="today-title">
-          <div class="panel-head">
-            <h2 id="today-title">วันนี้</h2>
-          </div>
-          <ol class="today-list" id="today-list"></ol>
-        </section>
-
-        <section class="panel" aria-labelledby="hw-title">
-          <div class="panel-head">
-            <h2 id="hw-title">การบ้านและสอบ</h2>
-            <span class="count" id="hw-count"></span>
-          </div>
-          <form class="hw-form" id="hw-form">
-            <label class="field full">
-              <span class="sr-only">ชื่องาน</span>
-              <input name="title" required maxlength="200" placeholder="เพิ่มงาน เช่น แบบฝึกหัดบทที่ 3">
-            </label>
-            <label class="field">
-              <span class="sr-only">วิชา</span>
-              <select name="subject_id" id="hw-subject"></select>
-            </label>
-            <label class="field">
-              <span class="sr-only">ประเภท</span>
-              <select name="kind">
-                <option value="homework">การบ้าน</option>
-                <option value="exam">สอบ</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="sr-only">วันส่ง</span>
-              <input type="date" name="due_date" required>
-            </label>
-            <label class="field">
-              <span class="sr-only">เวลา</span>
-              <input type="time" name="due_time" value="23:59" required>
-            </label>
-            <button class="btn primary full" type="submit">เพิ่มงาน</button>
-          </form>
-          <div class="hw-list" id="hw-list"></div>
-        </section>
-      </div>
-    </section>
-  </main>
+      <section class="module homework" data-module="homework" aria-labelledby="hw-title" hidden>
+        <div class="module-head">
+          <h1 id="hw-title">การบ้านและสอบ</h1>
+        </div>
+        <form class="hw-form" id="hw-form">
+          <label class="field title">
+            <span class="sr-only">ชื่องาน</span>
+            <input name="title" required maxlength="200" placeholder="เพิ่มงาน เช่น แบบฝึกหัดบทที่ 3">
+          </label>
+          <label class="field">
+            <span class="sr-only">วิชา</span>
+            <select name="subject_id" id="hw-subject"></select>
+          </label>
+          <label class="field">
+            <span class="sr-only">ประเภท</span>
+            <select name="kind">
+              <option value="homework">การบ้าน</option>
+              <option value="exam">สอบ</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="sr-only">วันส่ง</span>
+            <input type="date" name="due_date" required>
+          </label>
+          <label class="field">
+            <span class="sr-only">เวลา</span>
+            <input type="time" name="due_time" value="23:59" required>
+          </label>
+          <button class="btn primary" type="submit">เพิ่มงาน</button>
+        </form>
+        <div class="hw-list" id="hw-list"></div>
+      </section>
+    </main>
+  </div>
 
   <dialog class="dialog" id="class-dialog" aria-labelledby="class-dialog-title">
     <form method="dialog" id="class-form">
@@ -134,7 +150,7 @@
           <input type="time" name="end_time" required value="09:20">
         </label>
       </div>
-      <label class="field">ห้อง <span class="muted">(ไม่ใส่ก็ได้)</span>
+      <label class="field"><span>ห้อง <span class="muted">(ไม่ใส่ก็ได้)</span></span>
         <input name="room" maxlength="40" placeholder="เช่น 421">
       </label>
       <p class="form-error" id="class-error" role="alert"></p>

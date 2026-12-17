@@ -41,7 +41,6 @@ const subjectOf = (id) => state.subjects.find((s) => s.id === id);
 
 const fmtTime = new Intl.DateTimeFormat('th-TH', { hour: '2-digit', minute: '2-digit' });
 const fmtShortDate = new Intl.DateTimeFormat('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
-const fmtLongDate = new Intl.DateTimeFormat('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 let toastTimer;
 function toast(msg) {
@@ -127,8 +126,8 @@ async function reload() {
 
 function render() {
   renderTimetable();
-  renderToday();
   renderHomework();
+  renderToday();
   renderSubjectOptions();
 }
 
@@ -173,7 +172,7 @@ function renderTimetable() {
         onclick: () => openClassDialog(c),
       },
       h('strong', {}, s?.name ?? 'วิชา'),
-      h('span', {}, c.room ? `${time} · ${c.room}` : time)));
+      h('span', {}, c.room ? `${time}  ห้อง ${c.room}` : time)));
     }
     if (d === today) {
       const n = nowMin();
@@ -191,33 +190,106 @@ function renderTimetable() {
   }
 }
 
+const fmtWeekday = new Intl.DateTimeFormat('th-TH', { weekday: 'long' });
+const fmtMonthYear = new Intl.DateTimeFormat('th-TH', { month: 'long', year: 'numeric' });
+
 function renderToday() {
+  const now = new Date();
+  const today = isoDay(now);
+  const n = nowMin();
+  $('#day-num').textContent = now.getDate();
+  $('#day-name').textContent = fmtWeekday.format(now);
+  $('#today-date').textContent = fmtMonthYear.format(now);
+
+  const classes = state.classes.filter((c) => c.weekday === today);
+  const dueToday = state.assignments.filter((a) => !a.done && startOfDay(new Date(a.due_at)).getTime() === startOfDay(now).getTime());
+
+  const sum = [];
+  sum.push(classes.length ? `เรียน ${classes.length} คาบ` : 'ไม่มีคาบเรียน');
+  if (dueToday.length) sum.push(`ส่งงาน ${dueToday.length} ชิ้น`);
+  $('#day-sum').textContent = sum.join(' และ');
+
+  // one timeline: classes and work due today, sorted by time, with a "now" line
+  const rows = [
+    ...classes.map((c) => ({ kind: 'class', at: toMin(c.start_time), end: toMin(c.end_time), c })),
+    ...dueToday.map((a) => { const d = new Date(a.due_at); return { kind: 'due', at: d.getHours() * 60 + d.getMinutes(), a }; }),
+  ].sort((x, y) => x.at - y.at || (x.kind === 'class' ? -1 : 1));
+
   const list = $('#today-list');
   list.replaceChildren();
-  const today = isoDay(new Date());
-  const n = nowMin();
-  const items = state.classes.filter((c) => c.weekday === today).sort((a, b) => toMin(a.start_time) - toMin(b.start_time));
-  if (!items.length) {
-    list.append(h('li', { class: 'empty' }, today >= 6 ? 'วันหยุด ไม่มีคาบเรียน' : 'วันนี้ไม่มีคาบเรียน'));
+  if (!rows.length) {
+    list.append(h('li', { class: 'agenda-empty' },
+      h('p', {}, today >= 6 ? 'วันหยุด ไม่มีคาบเรียนและไม่มีงานต้องส่ง' : 'วันนี้ไม่มีคาบเรียนและไม่มีงานต้องส่ง'),
+      !state.classes.length && h('a', { class: 'link', href: '#timetable' }, 'ใส่ตารางเรียน')));
     return;
   }
+
+  const nowRow = () => h('li', { class: 'agenda-now' }, h('span', { class: 'agenda-time' }, fmtMin(n)), h('span', { class: 'agenda-line' }, 'ตอนนี้'));
+  let nowPlaced = false;
   let nextMarked = false;
-  for (const c of items) {
-    const s = subjectOf(c.subject_id);
-    const st = toMin(c.start_time);
-    const en = toMin(c.end_time);
-    let status = 'later';
-    let note = '';
-    if (n >= en) status = 'past';
-    else if (n >= st) { status = 'now'; note = `เหลือ ${en - n} นาที`; }
-    else if (!nextMarked) { status = 'next'; nextMarked = true; note = st - n < 60 ? `อีก ${st - n} นาที` : 'คาบถัดไป'; }
-    list.append(h('li', { class: `today-item is-${status}`, style: `--c:${s?.color ?? COLORS[7]}` },
-      h('span', { class: 'today-time' }, hm(c.start_time)),
-      h('span', { class: 'today-dot', 'aria-hidden': 'true' }),
-      h('span', { class: 'today-copy' },
-        h('strong', {}, s?.name ?? 'วิชา'),
-        h('span', {}, [c.room && `ห้อง ${c.room}`, `ถึง ${hm(c.end_time)}`].filter(Boolean).join(' · '))),
-      note && h('span', { class: 'today-note' }, status === 'now' ? h('span', { class: 'sr-only' }, 'กำลังเรียน ') : null, note)));
+  for (const r of rows) {
+    const inside = r.kind === 'class' && n >= r.at && n < r.end;
+    if (!nowPlaced && (r.at > n || inside)) {
+      if (!inside) list.append(nowRow());
+      nowPlaced = true;
+    }
+    if (r.kind === 'class') {
+      const { c } = r;
+      const s = subjectOf(c.subject_id);
+      let status = 'later';
+      let note = '';
+      if (n >= r.end) status = 'past';
+      else if (inside) { status = 'now'; note = `กำลังเรียน เหลือ ${r.end - n} นาที`; }
+      else if (!nextMarked) { status = 'next'; nextMarked = true; if (r.at - n < 60) note = `อีก ${r.at - n} นาที`; }
+      list.append(h('li', { class: `agenda-item is-class is-${status}`, style: `--c:${s?.color ?? COLORS[7]};--dur:${r.end - r.at}` },
+        h('span', { class: 'agenda-time' }, hm(c.start_time), h('small', {}, hm(c.end_time))),
+        h('button', { class: 'agenda-card', type: 'button', onclick: () => openClassDialog(c), 'aria-label': `${s?.name ?? 'วิชา'} แก้ไขคาบ` },
+          h('strong', {}, s?.name ?? 'วิชา'),
+          h('span', {}, c.room ? `ห้อง ${c.room}` : (s?.code ?? '')),
+          note && h('em', {}, note))));
+    } else {
+      const { a } = r;
+      const s = subjectOf(a.subject_id);
+      const cid = `ag-${a.id}`;
+      list.append(h('li', { class: `agenda-item is-due${r.at < n ? ' is-late' : ''}` },
+        h('span', { class: 'agenda-time' }, fmtMin(r.at)),
+        h('div', { class: 'agenda-task' },
+          h('input', { type: 'checkbox', class: 'tick', id: cid, onchange: (e) => toggleDone(a, e.target.checked) }),
+          h('label', { for: cid },
+            h('span', { class: 'agenda-kind' }, a.kind === 'exam' ? 'สอบ' : 'ส่ง'),
+            h('strong', {}, a.title),
+            s && h('span', { class: 'chip', style: `--c:${s.color}` }, s.name)))));
+    }
+  }
+  if (!nowPlaced) list.append(nowRow());
+
+  // the coming week: overdue plus work due in the next 7 days (today is on the timeline)
+  const week = $('#week-list');
+  week.replaceChildren();
+  const t0 = startOfDay(now).getTime();
+  const soon = state.assignments
+    .filter((a) => {
+      if (a.done) return false;
+      const d = new Date(a.due_at);
+      const days = (startOfDay(d).getTime() - t0) / 86400000;
+      return (d < now && days < 0) || (days >= 1 && days <= 7);
+    })
+    .sort((x, y) => new Date(x.due_at) - new Date(y.due_at));
+  if (soon.length) week.append(h('ul', {}, soon.map((a) => homeworkItem(a, 'wk'))));
+  else week.append(h('p', { class: 'empty' }, 'ไม่มีงานต้องส่งในสัปดาห์นี้'));
+}
+
+/* ---------- modules (notebook index tabs) ---------- */
+
+const MODULES = ['today', 'timetable', 'homework'];
+
+function route() {
+  const want = location.hash.slice(1);
+  const mod = MODULES.includes(want) ? want : 'today';
+  for (const sec of document.querySelectorAll('[data-module]')) sec.hidden = sec.dataset.module !== mod;
+  for (const tab of document.querySelectorAll('[data-tab]')) {
+    if (tab.dataset.tab === mod) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
   }
 }
 
@@ -231,17 +303,17 @@ function dueLabel(due) {
   }
   if (days === 0) return { text: `วันนี้ ${time}`, tone: 'soon' };
   if (days === 1) return { text: `พรุ่งนี้ ${time}`, tone: 'soon' };
-  if (days < 7) return { text: `${fmtShortDate.format(due)} · อีก ${days} วัน`, tone: '' };
+  if (days < 7) return { text: `${fmtShortDate.format(due)} (อีก ${days} วัน)`, tone: '' };
   return { text: fmtShortDate.format(due), tone: '' };
 }
 
-function homeworkItem(a) {
+function homeworkItem(a, prefix = 'hw') {
   const s = subjectOf(a.subject_id);
   const due = new Date(a.due_at);
   const label = dueLabel(due);
-  const cid = `hw-${a.id}`;
+  const cid = `${prefix}-${a.id}`;
   return h('li', { class: `hw-item${a.done ? ' is-done' : ''}` },
-    h('input', { type: 'checkbox', id: cid, checked: a.done, onchange: (e) => toggleDone(a, e.target.checked) }),
+    h('input', { type: 'checkbox', class: 'tick', id: cid, checked: a.done, onchange: (e) => toggleDone(a, e.target.checked) }),
     h('label', { for: cid, class: 'hw-copy' },
       h('span', { class: 'hw-title' }, a.title),
       h('span', { class: 'hw-meta' },
@@ -257,7 +329,8 @@ function renderHomework() {
   wrap.replaceChildren();
   const open = state.assignments.filter((a) => !a.done).sort((a, b) => new Date(a.due_at) - new Date(b.due_at));
   const done = state.assignments.filter((a) => a.done).sort((a, b) => new Date(b.done_at ?? b.due_at) - new Date(a.done_at ?? a.due_at));
-  $('#hw-count').textContent = open.length ? `ค้าง ${open.length}` : '';
+  $('#hw-count').textContent = open.length || '';
+  $('#hw-count').setAttribute('aria-label', open.length ? `ค้าง ${open.length} ชิ้น` : '');
 
   const today = startOfDay(new Date());
   const groups = [
@@ -276,7 +349,7 @@ function renderHomework() {
       h('h3', {}, title),
       h('ul', {}, items.map(homeworkItem))));
   }
-  if (!open.length) wrap.append(h('p', { class: 'empty' }, 'ไม่มีงานค้าง เยี่ยมมาก'));
+  if (!open.length) wrap.append(h('p', { class: 'empty' }, 'ไม่มีงานค้าง'));
   if (done.length) {
     wrap.append(h('details', { class: 'hw-done' },
       h('summary', {}, `ทำเสร็จแล้ว (${done.length})`),
@@ -466,8 +539,9 @@ async function enterPlanner(name) {
 }
 
 async function boot() {
-  $('#today-date').textContent = fmtLongDate.format(new Date());
   bindEvents();
+  route();
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   setInterval(() => { renderTimetable(); renderToday(); }, 60_000);
 
   if (DEMO) {
