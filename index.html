@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#1b3a8c">
   <title>Everyday with ซูหงอน</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -26,52 +26,42 @@
     </div>
   </section>
 
-  <section class="login-view" id="view-login" hidden>
-    <div class="login-stage">
-      <figure class="dayring" aria-hidden="true">
-        <svg viewBox="0 0 240 240">
-          <g class="dr-ticks" id="dr-ticks"></g>
-          <circle class="dr-track" cx="120" cy="120" r="96" />
-          <circle class="dr-arc" id="dr-arc" cx="120" cy="120" r="96" pathLength="100" />
-          <g class="dr-hand" id="dr-hand"><circle cx="120" cy="24" r="7" /></g>
-        </svg>
-        <div class="dr-face">
-          <span class="dr-time" id="dr-time"></span>
-          <span class="dr-date" id="dr-date"></span>
-        </div>
-      </figure>
-
-      <form class="signin" id="login-form" novalidate>
-        <h1><span>Everyday</span> <span>with ซูหงอน</span></h1>
-        <p class="signin-sub" id="dr-left"></p>
-        <div class="fgroup" id="login-group">
-          <label class="ff">
-            <input type="email" name="email" required autocomplete="email" placeholder=" ">
-            <span>อีเมล</span>
-          </label>
-          <label class="ff">
-            <input type="password" name="password" required minlength="8" autocomplete="current-password" placeholder=" ">
-            <span>รหัสผ่าน</span>
-          </label>
-          <button class="go" type="submit" aria-label="เข้าสู่ระบบ">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg>
-          </button>
-        </div>
-        <p class="form-error" id="login-error" role="alert"></p>
-        <button type="button" id="sign-up" hidden>สร้างบัญชีใหม่</button>
-      </form>
+  <section class="cover-view" id="view-login" hidden>
+    <div class="cover" id="cover">
+      <div class="cover-label">
+        <header class="cl-head">
+          <p class="cl-kind">สมุดบันทึกการทดลอง</p>
+          <h1 class="cl-title"><span>Everyday</span> <span>with ซูหงอน</span></h1>
+        </header>
+        <dl class="cl-meta">
+          <div><dt>เจ้าของ</dt><dd>ซูหงอน ม.6 จภ.สุพรรณบุรี</dd></div>
+          <div><dt>บันทึกที่</dt><dd class="num" id="cl-entry"></dd></div>
+        </dl>
+        <p class="stamp" id="cl-stamp" aria-hidden="true"></p>
+        <form class="signin" id="login-form" novalidate>
+          <div class="fgroup" id="login-group">
+            <label class="line"><span>อีเมล</span><input type="email" name="email" required autocomplete="email"></label>
+            <label class="line"><span>รหัสผ่าน</span><input type="password" name="password" required minlength="8" autocomplete="current-password"></label>
+          </div>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="btn primary go" type="submit">เปิดสมุด</button>
+          <button type="button" id="sign-up" hidden>สร้างบัญชีใหม่</button>
+        </form>
+      </div>
+      <p class="cover-motto">Science taught me that failure is data, not defeat.</p>
     </div>
   </section>
 
   <div class="shell" id="view-planner" hidden>
     <aside class="desk">
       <a class="brand" href="#today">
-        <span>Everyday <span class="brand-2">with ซูหงอน</span></span>
+        <span class="brand-kind">สมุดบันทึกการทดลอง</span>
+        <span class="brand-name"><span>Everyday</span> <span>with ซูหงอน</span></span>
       </a>
       <nav class="index" aria-label="สารบัญ">
-        <a href="#today" data-tab="today">วันนี้</a>
-        <a href="#timetable" data-tab="timetable">ตารางเรียน</a>
-        <a href="#homework" data-tab="homework">การบ้าน <span class="count" id="hw-count"></span></a>
+        <a href="#today" data-tab="today"><span class="toc-name">บันทึกวันนี้</span><span class="toc-ref num" id="toc-entry"></span></a>
+        <a href="#timetable" data-tab="timetable"><span class="toc-name">ตารางเรียน</span><span class="toc-ref num" id="toc-tt"></span></a>
+        <a href="#homework" data-tab="homework"><span class="toc-name">การบ้าน</span><span class="toc-ref num count" id="hw-count"></span></a>
       </nav>
       <div class="account" id="account" hidden>
         <span class="account-name" id="account-name"></span>
@@ -83,14 +73,12 @@
       <p class="demo-note" id="demo-note" hidden>โหมดข้อมูลตัวอย่าง: แก้ได้ แต่รีเฟรชแล้วหาย</p>
 
       <section class="module day" data-module="today" aria-labelledby="day-name">
-        <header class="day-head">
-          <p class="day-num" id="day-num" aria-hidden="true"></p>
-          <div class="day-title">
-            <h1 id="day-name"></h1>
-            <p id="today-date"></p>
-          </div>
-          <p class="day-sum" id="day-sum"></p>
+        <header class="entry-head">
+          <div class="eh-cell eh-topic"><span class="eh-label">เรื่อง</span><h1 id="day-name"></h1></div>
+          <div class="eh-cell"><span class="eh-label">บันทึกที่</span><p class="eh-value num" id="day-num"></p></div>
+          <div class="eh-cell"><span class="eh-label">วันที่</span><p class="eh-value" id="today-date"></p></div>
         </header>
+        <p class="day-sum" id="day-sum"></p>
         <div class="day-body">
           <section class="agenda-wrap" aria-label="กำหนดการวันนี้">
             <ol class="agenda" id="today-list"></ol>
@@ -106,8 +94,12 @@
       </section>
 
       <section class="module" data-module="timetable" aria-labelledby="tt-title" hidden>
+        <header class="entry-head">
+          <div class="eh-cell eh-topic"><span class="eh-label">เรื่อง</span><h1 id="tt-title">ตารางเรียน</h1></div>
+          <div class="eh-cell"><span class="eh-label">วิชา</span><p class="eh-value num" id="tt-subjects"></p></div>
+          <div class="eh-cell"><span class="eh-label">คาบต่อสัปดาห์</span><p class="eh-value num" id="tt-classes"></p></div>
+        </header>
         <div class="module-head">
-          <h1 id="tt-title">ตารางเรียน</h1>
           <div class="panel-actions">
             <button class="btn ghost" type="button" id="manage-subjects">จัดการวิชา</button>
             <button class="btn" type="button" id="add-class">
@@ -116,13 +108,15 @@
             </button>
           </div>
         </div>
-        <div class="timetable" id="timetable"></div>
+        <div class="timetable" id="tt-grid"></div>
       </section>
 
       <section class="module homework" data-module="homework" aria-labelledby="hw-title" hidden>
-        <div class="module-head">
-          <h1 id="hw-title">การบ้านและสอบ</h1>
-        </div>
+        <header class="entry-head">
+          <div class="eh-cell eh-topic"><span class="eh-label">เรื่อง</span><h1 id="hw-title">การบ้านและสอบ</h1></div>
+          <div class="eh-cell"><span class="eh-label">ค้างอยู่</span><p class="eh-value num" id="hw-open"></p></div>
+          <div class="eh-cell"><span class="eh-label">ต้องส่งใน 7 วัน</span><p class="eh-value num" id="hw-week"></p></div>
+        </header>
         <form class="hw-form" id="hw-form">
           <label class="field title">
             <span class="sr-only">ชื่องาน</span>
@@ -151,6 +145,10 @@
         </form>
         <div class="hw-list" id="hw-list"></div>
       </section>
+      <footer class="signoff">
+        <p class="sig"><span class="sig-label">ผู้บันทึก</span><span class="sig-name">ซูหงอน</span></p>
+        <p class="motto">failure is data, not defeat</p>
+      </footer>
     </main>
   </div>
 

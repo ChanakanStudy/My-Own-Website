@@ -36,6 +36,9 @@ const fmtMin = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m
 const isoDay = (d) => ((d.getDay() + 6) % 7) + 1; // Mon=1 … Sun=7
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+// every day is one numbered entry in the logbook: its day of the year (1 Jan is entry 1)
+const entryNo = (d = new Date()) => Math.round((startOfDay(d) - new Date(d.getFullYear(), 0, 0)) / 86400000);
+const roomLabel = (room) => (room ? (room.startsWith('ห้อง') ? room : `ห้อง ${room}`) : '');
 const dateInput = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const subjectOf = (id) => state.subjects.find((s) => s.id === id);
 
@@ -52,8 +55,16 @@ function toast(msg) {
 }
 
 function show(view) {
+  const cover = $('#view-login');
+  // signing in opens the notebook: the cover swings away over the first page
+  const opening = view === 'planner' && !cover.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (const v of ['loading', 'setup', 'login', 'planner']) $(`#view-${v}`).hidden = v !== view;
-  if (view === 'login') { buildDayTicks(); renderDayRing(); }
+  if (opening) {
+    cover.hidden = false;
+    cover.classList.add('is-opening');
+    setTimeout(() => { cover.hidden = true; cover.classList.remove('is-opening'); }, 900);
+  }
+  if (view === 'login') renderCover();
 }
 
 async function guard(fn, failMsg = 'บันทึกไม่สำเร็จ') {
@@ -133,7 +144,7 @@ function render() {
 }
 
 function renderTimetable() {
-  const el = $('#timetable');
+  const el = $('#tt-grid');
   el.replaceChildren();
   const cls = state.classes;
   const days = cls.some((c) => c.weekday >= 6) ? 7 : 5;
@@ -146,6 +157,9 @@ function renderTimetable() {
   const span = end - start;
   const today = isoDay(new Date());
   el.style.setProperty('--days', days);
+  $('#tt-subjects').textContent = state.subjects.length;
+  $('#tt-classes').textContent = cls.length;
+  $('#toc-tt').textContent = cls.length ? `${cls.length} คาบ` : '';
   el.style.setProperty('--hours', span / 60);
 
   el.append(h('div', { class: 'tt-corner' }));
@@ -165,7 +179,7 @@ function renderTimetable() {
       const height = ((toMin(c.end_time) - toMin(c.start_time)) / span) * 100;
       const time = `${hm(c.start_time)}–${hm(c.end_time)}`;
       const mins = toMin(c.end_time) - toMin(c.start_time);
-      const room = c.room ? (c.room.startsWith('ห้อง') ? c.room : `ห้อง ${c.room}`) : '';
+      const room = roomLabel(c.room);
       col.append(h('button', {
         class: `tt-block${mins < 45 ? ' is-short' : ''}`,
         type: 'button',
@@ -194,15 +208,16 @@ function renderTimetable() {
 }
 
 const fmtWeekday = new Intl.DateTimeFormat('th-TH', { weekday: 'long' });
-const fmtMonthYear = new Intl.DateTimeFormat('th-TH', { month: 'long', year: 'numeric' });
+const fmtEntryDate = new Intl.DateTimeFormat('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
 
 function renderToday() {
   const now = new Date();
   const today = isoDay(now);
   const n = nowMin();
-  $('#day-num').textContent = now.getDate();
+  $('#day-num').textContent = entryNo(now);
+  $('#toc-entry').textContent = entryNo(now);
   $('#day-name').textContent = fmtWeekday.format(now);
-  $('#today-date').textContent = fmtMonthYear.format(now);
+  $('#today-date').textContent = fmtEntryDate.format(now);
 
   const classes = state.classes.filter((c) => c.weekday === today);
   const dueToday = state.assignments.filter((a) => !a.done && startOfDay(new Date(a.due_at)).getTime() === startOfDay(now).getTime());
@@ -248,7 +263,7 @@ function renderToday() {
         h('span', { class: 'agenda-time' }, hm(c.start_time), h('small', {}, hm(c.end_time))),
         h('button', { class: 'agenda-card', type: 'button', onclick: () => openClassDialog(c), 'aria-label': `${s?.name ?? 'วิชา'} แก้ไขคาบ` },
           h('strong', {}, s?.name ?? 'วิชา'),
-          h('span', {}, c.room ? `ห้อง ${c.room}` : (s?.code ?? '')),
+          h('span', {}, roomLabel(c.room) || (s?.code ?? '')),
           note && h('em', {}, note))));
     } else {
       const { a } = r;
@@ -336,6 +351,8 @@ function renderHomework() {
   $('#hw-count').setAttribute('aria-label', open.length ? `ค้าง ${open.length} ชิ้น` : '');
 
   const today = startOfDay(new Date());
+  $('#hw-open').textContent = open.length;
+  $('#hw-week').textContent = open.filter((a) => (startOfDay(new Date(a.due_at)) - today) / 86400000 < 7).length;
   const groups = [
     ['เลยกำหนด', (d) => d < new Date()],
     ['วันนี้', (d) => startOfDay(d).getTime() === today.getTime()],
@@ -543,39 +560,14 @@ function bindEvents() {
   });
 }
 
-/* ---------- sign-in day ring ---------- */
+/* ---------- sign-in: the notebook cover ---------- */
 
-function buildDayTicks() {
-  const g = $('#dr-ticks');
-  if (!g || g.childElementCount) return;
-  const ns = 'http://www.w3.org/2000/svg';
-  for (let i = 0; i < 24; i++) {
-    const major = i % 6 === 0;
-    const a = (i / 24) * 2 * Math.PI;
-    const r1 = 112, r2 = major ? 120 : 117;
-    const line = document.createElementNS(ns, 'line');
-    line.setAttribute('x1', 120 + r1 * Math.sin(a)); line.setAttribute('y1', 120 - r1 * Math.cos(a));
-    line.setAttribute('x2', 120 + r2 * Math.sin(a)); line.setAttribute('y2', 120 - r2 * Math.cos(a));
-    if (major) line.setAttribute('class', 'major');
-    g.append(line);
-  }
-}
-
-function renderDayRing() {
+function renderCover() {
   const view = $('#view-login');
   if (!view || view.hidden) return;
   const now = new Date();
-  const mins = now.getHours() * 60 + now.getMinutes();
-  const frac = mins / 1440;
-  const h = now.getHours();
-  view.dataset.tod = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night';
-  $('#dr-arc').style.setProperty('--off', String(100 - Math.max(frac * 100, 0.01)));
-  $('#dr-hand').style.setProperty('--a', `${frac * 360}deg`);
-  $('#dr-time').textContent = fmtMin(mins);
-  $('#dr-date').textContent = now.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long' });
-  const left = 1440 - mins;
-  const lh = Math.floor(left / 60), lm = left % 60;
-  $('#dr-left').textContent = `วันนี้เหลืออีก ${lh ? `${lh} ชั่วโมง ` : ''}${lm} นาที`;
+  $('#cl-entry').textContent = entryNo(now);
+  $('#cl-stamp').textContent = fmtEntryDate.format(now);
 }
 
 /* ---------- boot ---------- */
@@ -594,7 +586,7 @@ async function boot() {
   route();
   window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   setInterval(() => { renderTimetable(); renderToday(); }, 60_000);
-  setInterval(renderDayRing, 15_000);
+  setInterval(renderCover, 60_000);
 
   if (DEMO) {
     api = demoApi();
