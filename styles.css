@@ -296,6 +296,16 @@ input:focus-visible, select:focus-visible { outline: 0; border-color: var(--ink)
 .tt-block:hover { background: color-mix(in oklab, var(--c) 78%, var(--card)); }
 .tt-block strong { font-size: 14px; font-weight: 500; line-height: 1.35; }
 .tt-block span { color: var(--ink-2); font: 400 12px/1.4 var(--mono); }
+.tt-block strong, .tt-block span {
+  max-inline-size: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+/* short periods (homeroom): name and time on one line */
+.tt-block.is-short {
+  flex-direction: row; align-items: center; gap: 8px;
+  padding-block: 0;
+}
+.tt-block.is-short strong { flex: none; font-size: 13px; line-height: 1.2; }
+.tt-block.is-short span { min-inline-size: 0; font-size: 11px; }
 
 .tt-now {
   position: absolute; inset-inline: 0; z-index: 2;

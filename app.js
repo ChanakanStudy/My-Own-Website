@@ -87,7 +87,7 @@ function demoApi() {
     subjects: s,
     classes: [
       slot(1, 1, '08:30', '10:10', '421'), slot(0, 1, '10:20', '12:00', 'Lab 2'), slot(3, 1, '13:00', '13:50', '305'),
-      slot(2, 2, '08:30', '10:10', 'Lab 1'), slot(4, 2, '13:00', '14:40', 'Com 3'),
+      slot(3, 2, '08:10', '08:30', 'ห้องสมุด 2'), slot(2, 2, '08:30', '10:10', 'Lab 1'), slot(4, 2, '13:00', '14:40', 'Com 3'),
       slot(1, 3, '08:30', '09:20', '421'), slot(0, 3, '09:20', '11:00', '421'), slot(3, 3, '14:00', '14:50', '305'),
       slot(2, 4, '10:20', '12:00', 'Lab 1'), slot(1, 4, '13:00', '14:40', '421'),
       slot(4, 5, '08:30', '10:10', 'Com 3'), slot(0, 5, '13:00', '14:40', 'Lab 2'),
@@ -163,16 +163,18 @@ function renderTimetable() {
       const top = ((toMin(c.start_time) - start) / span) * 100;
       const height = ((toMin(c.end_time) - toMin(c.start_time)) / span) * 100;
       const time = `${hm(c.start_time)}–${hm(c.end_time)}`;
+      const mins = toMin(c.end_time) - toMin(c.start_time);
+      const room = c.room ? (c.room.startsWith('ห้อง') ? c.room : `ห้อง ${c.room}`) : '';
       col.append(h('button', {
-        class: 'tt-block',
+        class: `tt-block${mins < 45 ? ' is-short' : ''}`,
         type: 'button',
         role: 'listitem',
-        style: `top:${top}%;height:${height}%;--c:${s?.color ?? COLORS[7]}`,
-        'aria-label': `${s?.name ?? 'วิชา'} ${time}${c.room ? ` ห้อง ${c.room}` : ''} แก้ไข`,
+        style: `top:calc(${top}% + 1px);height:calc(${height}% - 2px);--c:${s?.color ?? COLORS[7]}`,
+        'aria-label': `${s?.name ?? 'วิชา'} ${time}${room ? ` ${room}` : ''} แก้ไข`,
         onclick: () => openClassDialog(c),
       },
       h('strong', {}, s?.name ?? 'วิชา'),
-      h('span', {}, c.room ? `${time}  ห้อง ${c.room}` : time)));
+      h('span', {}, room ? `${time}  ${room}` : time)));
     }
     if (d === today) {
       const n = nowMin();
