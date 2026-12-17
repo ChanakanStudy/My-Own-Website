@@ -1,64 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ChanakanStudy’s personal home for work and tools.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0f1416">
-  <title>ChanakanStudy</title>
+  <title>ChanakanStudy · ตารางเรียน</title>
   <link rel="icon" type="image/svg+xml" href="assets/cs-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <img class="brand-mark" src="assets/cs-mark.svg" width="48" height="27" alt="">
-    <span class="brand-name">ChanakanStudy</span>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="assets/cs-mark.svg" width="40" height="22" alt="">
+      <span>ChanakanStudy</span>
+    </a>
+    <p class="today-date" id="today-date"></p>
+    <div class="account" id="account" hidden>
+      <span class="account-name" id="account-name"></span>
+      <button class="btn ghost" type="button" id="sign-out">ออกจากระบบ</button>
+    </div>
   </header>
 
-  <main>
-    <section class="launcher" aria-labelledby="page-title">
-      <div class="intro">
-        <img class="intro-mark" src="assets/cs-mark.svg" width="180" height="100" alt="">
-        <h1 id="page-title">ChanakanStudy</h1>
-        <p class="tagline">My work and tools, in one place.</p>
+  <main id="app">
+    <section class="center-view" id="view-loading">
+      <p class="muted">กำลังโหลด…</p>
+    </section>
+
+    <section class="center-view" id="view-setup" hidden>
+      <div class="card narrow">
+        <h1>ยังไม่ได้เชื่อม Supabase</h1>
+        <p class="muted">ใส่ Project URL และ Publishable key ในไฟล์ <code>config.js</code> แล้วรีเฟรชหน้านี้</p>
+        <a class="btn" href="?demo">ดูหน้าตาด้วยข้อมูลตัวอย่าง</a>
       </div>
+    </section>
 
-      <div class="destinations" role="group" aria-label="Explore ChanakanStudy">
-        <details name="destinations">
-          <summary class="destination">
-            <svg class="destination-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 20h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-9l-3-3H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
-            </svg>
-            <span class="destination-copy">
-              <span class="destination-title">Portfolio</span>
-              <span class="destination-caption">Selected work</span>
-            </span>
-            <svg class="destination-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12h17m-7-7 7 7-7 7"/>
-            </svg>
-          </summary>
-          <p class="destination-status">The portfolio is in preparation.</p>
-        </details>
+    <section class="center-view" id="view-login" hidden>
+      <form class="card narrow auth" id="login-form" novalidate>
+        <h1>เข้าสู่ระบบ</h1>
+        <p class="muted">ตารางเรียนและการบ้านของคุณ เห็นได้คนเดียว</p>
+        <label class="field">อีเมล
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label class="field">รหัสผ่าน
+          <input type="password" name="password" required minlength="8" autocomplete="current-password">
+        </label>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button class="btn primary" type="submit">เข้าสู่ระบบ</button>
+        <button class="btn ghost" type="button" id="sign-up">สร้างบัญชีใหม่</button>
+      </form>
+    </section>
 
-        <details name="destinations">
-          <summary class="destination">
-            <svg class="destination-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14.5 4l-5 16"/>
-            </svg>
-            <span class="destination-copy">
-              <span class="destination-title">Grader</span>
-              <span class="destination-caption">Tools</span>
-            </span>
-            <svg class="destination-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12h17m-7-7 7 7-7 7"/>
-            </svg>
-          </summary>
-          <p class="destination-status">Grader is in preparation.</p>
-        </details>
+    <section class="planner" id="view-planner" hidden>
+      <p class="demo-note" id="demo-note" hidden>โหมดข้อมูลตัวอย่าง: แก้ได้ แต่รีเฟรชแล้วหาย</p>
+
+      <section class="panel timetable-panel" aria-labelledby="tt-title">
+        <div class="panel-head">
+          <h2 id="tt-title">ตารางเรียน</h2>
+          <div class="panel-actions">
+            <button class="btn ghost" type="button" id="manage-subjects">จัดการวิชา</button>
+            <button class="btn" type="button" id="add-class">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              เพิ่มคาบ
+            </button>
+          </div>
+        </div>
+        <div class="timetable" id="timetable"></div>
+      </section>
+
+      <div class="side">
+        <section class="panel" aria-labelledby="today-title">
+          <div class="panel-head">
+            <h2 id="today-title">วันนี้</h2>
+          </div>
+          <ol class="today-list" id="today-list"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="hw-title">
+          <div class="panel-head">
+            <h2 id="hw-title">การบ้านและสอบ</h2>
+            <span class="count" id="hw-count"></span>
+          </div>
+          <form class="hw-form" id="hw-form">
+            <label class="field full">
+              <span class="sr-only">ชื่องาน</span>
+              <input name="title" required maxlength="200" placeholder="เพิ่มงาน เช่น แบบฝึกหัดบทที่ 3">
+            </label>
+            <label class="field">
+              <span class="sr-only">วิชา</span>
+              <select name="subject_id" id="hw-subject"></select>
+            </label>
+            <label class="field">
+              <span class="sr-only">ประเภท</span>
+              <select name="kind">
+                <option value="homework">การบ้าน</option>
+                <option value="exam">สอบ</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="sr-only">วันส่ง</span>
+              <input type="date" name="due_date" required>
+            </label>
+            <label class="field">
+              <span class="sr-only">เวลา</span>
+              <input type="time" name="due_time" value="23:59" required>
+            </label>
+            <button class="btn primary full" type="submit">เพิ่มงาน</button>
+          </form>
+          <div class="hw-list" id="hw-list"></div>
+        </section>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">ChanakanStudy</footer>
+  <dialog class="dialog" id="class-dialog" aria-labelledby="class-dialog-title">
+    <form method="dialog" id="class-form">
+      <h2 id="class-dialog-title">เพิ่มคาบเรียน</h2>
+      <label class="field">วิชา
+        <select name="subject_id" id="class-subject" required></select>
+      </label>
+      <label class="field">วัน
+        <select name="weekday" id="class-weekday" required></select>
+      </label>
+      <div class="field-row">
+        <label class="field">เริ่ม
+          <input type="time" name="start_time" required value="08:30">
+        </label>
+        <label class="field">จบ
+          <input type="time" name="end_time" required value="09:20">
+        </label>
+      </div>
+      <label class="field">ห้อง <span class="muted">(ไม่ใส่ก็ได้)</span>
+        <input name="room" maxlength="40" placeholder="เช่น 421">
+      </label>
+      <p class="form-error" id="class-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn danger" type="button" id="class-delete" hidden>ลบคาบนี้</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" type="button" data-close>ยกเลิก</button>
+        <button class="btn primary" type="submit">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="subject-dialog" aria-labelledby="subject-dialog-title">
+    <div class="dialog-body">
+      <h2 id="subject-dialog-title">วิชาของฉัน</h2>
+      <ul class="subject-list" id="subject-list"></ul>
+      <form class="subject-form" id="subject-form">
+        <h3>เพิ่มวิชา</h3>
+        <div class="field-row">
+          <label class="field grow">ชื่อวิชา
+            <input name="name" required maxlength="60" placeholder="เช่น ฟิสิกส์">
+          </label>
+          <label class="field">รหัสวิชา
+            <input name="code" maxlength="20" placeholder="ว30201">
+          </label>
+        </div>
+        <fieldset class="swatches" id="swatches">
+          <legend>สี</legend>
+        </fieldset>
+        <p class="form-error" id="subject-error" role="alert"></p>
+        <div class="dialog-actions">
+          <span class="spacer"></span>
+          <button class="btn ghost" type="button" data-close>ปิด</button>
+          <button class="btn primary" type="submit">เพิ่มวิชา</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>
 </html>
