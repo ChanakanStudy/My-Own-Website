@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -48,7 +48,6 @@
           <button type="button" id="sign-up" hidden>สร้างบัญชีใหม่</button>
         </form>
       </div>
-      <p class="cover-motto">Science taught me that failure is data, not defeat.</p>
     </div>
   </section>
 
@@ -59,6 +58,7 @@
         <span class="brand-name"><span>Everyday</span> <span>with ซูหงอน</span></span>
       </a>
       <nav class="index" aria-label="สารบัญ">
+        <a href="#plan" data-tab="plan"><span class="toc-name">วันนี้ต้องทำอะไร</span><span class="toc-ref num" id="toc-plan"></span></a>
         <a href="#today" data-tab="today"><span class="toc-name">บันทึกวันนี้</span><span class="toc-ref num" id="toc-entry"></span></a>
         <a href="#timetable" data-tab="timetable"><span class="toc-name">ตารางเรียน</span><span class="toc-ref num" id="toc-tt"></span></a>
         <a href="#homework" data-tab="homework"><span class="toc-name">การบ้าน</span><span class="toc-ref num count" id="hw-count"></span></a>
@@ -89,6 +89,69 @@
               <a class="link" href="#homework">ดูทั้งหมด</a>
             </div>
             <div class="hw-list" id="week-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="module plan" data-module="plan" aria-labelledby="plan-title" hidden>
+        <header class="entry-head">
+          <div class="eh-cell eh-topic"><span class="eh-label">เรื่อง</span><h1 id="plan-title">วันนี้ต้องทำอะไร</h1></div>
+          <div class="eh-cell"><span class="eh-label">เสร็จแล้ว</span><p class="eh-value num" id="plan-done"></p></div>
+          <div class="eh-cell"><span class="eh-label">วันที่</span><p class="eh-value" id="plan-date"></p></div>
+        </header>
+
+        <nav class="plan-days" aria-label="เลือกวัน">
+          <button class="btn ghost day-step" type="button" id="plan-prev" aria-label="วันก่อนหน้า">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <p class="plan-day-label" id="plan-day-label" aria-live="polite"></p>
+          <button class="btn ghost" type="button" id="plan-today" hidden>กลับมาวันนี้</button>
+          <button class="btn ghost day-step" type="button" id="plan-next" aria-label="วันถัดไป">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </nav>
+
+        <p class="plan-carry" id="plan-carry" hidden></p>
+
+        <div class="plan-body">
+          <section class="plan-panel plan-top" aria-labelledby="plan-top-title">
+            <h2 id="plan-top-title">3 เรื่องสำคัญที่สุด</h2>
+            <ol class="top3" id="plan-top3"></ol>
+          </section>
+
+          <section class="plan-now" id="plan-now" aria-label="ตอนนี้และถัดไป"></section>
+
+          <section class="plan-panel plan-sched" aria-labelledby="plan-sched-title">
+            <div class="panel-head">
+              <h2 id="plan-sched-title">ตารางเวลา</h2>
+              <span class="plan-note" id="plan-sched-note"></span>
+            </div>
+            <ol class="sched" id="plan-sched"></ol>
+            <div class="plan-actions">
+              <button class="btn" type="button" id="plan-add-block">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                เพิ่มช่วงเวลา
+              </button>
+              <button class="btn ghost" type="button" id="plan-set-template" hidden>ใช้ตารางนี้ทุกวัน</button>
+              <button class="btn ghost" type="button" id="plan-use-template" hidden>กลับไปใช้ตารางประจำ</button>
+            </div>
+          </section>
+
+          <section class="plan-panel plan-check" aria-labelledby="plan-check-title">
+            <div class="panel-head">
+              <h2 id="plan-check-title">เช็กลิสต์</h2>
+              <button class="btn primary" type="button" id="plan-add-task">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                เพิ่มกิจกรรม
+              </button>
+            </div>
+            <div class="meter-row">
+              <p id="plan-meter-text"></p>
+              <span class="num" id="plan-meter-pct"></span>
+            </div>
+            <div class="meter" id="plan-meter" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <ul class="checklist" id="plan-tasks"></ul>
+            <button class="btn ghost move-all" type="button" id="plan-move-all" hidden></button>
           </section>
         </div>
       </section>
@@ -147,7 +210,6 @@
       </section>
       <footer class="signoff">
         <p class="sig"><span class="sig-label">ผู้บันทึก</span><span class="sig-name">ซูหงอน</span></p>
-        <p class="motto">failure is data, not defeat</p>
       </footer>
     </main>
   </div>
@@ -207,6 +269,59 @@
         </div>
       </form>
     </div>
+  </dialog>
+
+  <dialog class="dialog" id="plan-task-dialog" aria-labelledby="plan-task-title">
+    <form method="dialog" id="plan-task-form" novalidate>
+      <h2 id="plan-task-title">เพิ่มกิจกรรม</h2>
+      <label class="field">ชื่อกิจกรรม
+        <input name="title" required maxlength="160" autocomplete="off" placeholder="เช่น ทำโจทย์ TOI ข้อ 2">
+      </label>
+      <fieldset class="cat-pick" id="plan-task-cats"><legend>หมวด</legend></fieldset>
+      <div class="field-row">
+        <label class="field">วันที่ทำ
+          <input type="date" name="day" required>
+        </label>
+        <label class="field"><span>เวลา <span class="muted">(ไม่ใส่ก็ได้)</span></span>
+          <input type="time" name="time">
+        </label>
+      </div>
+      <label class="field"><span>วันส่ง <span class="muted">(ไม่ใส่ก็ได้)</span></span>
+        <input type="date" name="due">
+      </label>
+      <p class="form-error" id="plan-task-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn danger" type="button" id="plan-task-delete" hidden>ลบ</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" type="button" data-close>ยกเลิก</button>
+        <button class="btn primary" type="submit">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="plan-block-dialog" aria-labelledby="plan-block-title">
+    <form method="dialog" id="plan-block-form" novalidate>
+      <h2 id="plan-block-title">เพิ่มช่วงเวลา</h2>
+      <label class="field">ทำอะไร
+        <input name="title" required maxlength="80" autocomplete="off" placeholder="เช่น อ่าน O-NET">
+      </label>
+      <div class="field-row">
+        <label class="field">เริ่ม
+          <input type="time" name="start" required>
+        </label>
+        <label class="field">จบ
+          <input type="time" name="end" required>
+        </label>
+      </div>
+      <fieldset class="cat-pick" id="plan-block-cats"><legend>หมวด</legend></fieldset>
+      <p class="form-error" id="plan-block-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn danger" type="button" id="plan-block-delete" hidden>ลบ</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" type="button" data-close>ยกเลิก</button>
+        <button class="btn primary" type="submit">บันทึก</button>
+      </div>
+    </form>
   </dialog>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>

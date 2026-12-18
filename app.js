@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+import { initPlan } from './plan.js';
 
 const $ = (sel) => document.querySelector(sel);
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -299,7 +300,7 @@ function renderToday() {
 
 /* ---------- modules (notebook index tabs) ---------- */
 
-const MODULES = ['today', 'timetable', 'homework'];
+const MODULES = ['plan', 'today', 'timetable', 'homework'];
 
 function route() {
   const want = location.hash.slice(1);
@@ -583,6 +584,7 @@ async function enterPlanner(name) {
 
 async function boot() {
   bindEvents();
+  initPlan({ toast, demo: DEMO });
   route();
   window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   setInterval(() => { renderTimetable(); renderToday(); }, 60_000);

@@ -12,8 +12,8 @@ colors:
   kaesad: "#e8542a"
   kaesad-ink: "#bf3c14"
 typography:
-  ui: "IBM Plex Sans Thai 400/500/600"
-  figures: "IBM Plex Mono 400/500 (times, entry numbers only)"
+  ui: "Chakra Petch 400/500/600"
+  figures: "Chakra Petch with tabular figures (no separate mono face)"
 ---
 
 # Design: the lab notebook
@@ -33,8 +33,7 @@ research logbook, not a generic dashboard.
 - **Inside**, the cover stays on the left as the contents list (dotted leaders, page refs),
   and each module is a page of 5 mm grid paper with a lab-notebook header box:
   เรื่อง (topic) | a key number | a second key number or the date.
-- Every page ends with a signature line: ผู้บันทึก ซูหงอน, and "failure is data, not defeat",
-  the owner's own line.
+- Every page ends with a signature line: ผู้บันทึก ซูหงอน. No quotes or mottos anywhere.
 
 ## Color rules
 
@@ -46,8 +45,8 @@ research logbook, not a generic dashboard.
 
 ## Type
 
-- IBM Plex Sans Thai for everything; 400 body, 500 labels, 600 page titles.
-- IBM Plex Mono only for figures: times, entry numbers, counts.
+- Chakra Petch for everything (angular, engineering feel); 400 body, 500 labels, 600 page titles.
+- Times, entry numbers and counts use the same face with tabular figures.
 - Sentence case, no all-caps labels.
 
 ## Motion
